@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThemeForge — Adaptive Website Template</title>
+
+    <!-- ===== CDN RESOURCES ===== -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['selector', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ===== CSS CUSTOM PROPERTIES (set by JS on :root) ===== */
+        :root {
+            --primary: #22c55e;
+            --primary-rgb: 34, 197, 94;
+            --primary-light: #4ade80;
+            --primary-dark: #16a34a;
+            --secondary: #059669;
+            --secondary-rgb: 5, 150, 105;
+            --accent: #f59e0b;
+            --accent-rgb: 245, 158, 11;
+            --bg-dark: #060e0a;
+            --bg-dark-2: #0c1a12;
+            --bg-dark-3: #122418;
+            --bg-light: #f0fdf4;
+            --bg-light-2: #dcfce7;
+            --text-dark: #ecfdf5;
+            --text-dark-2: #a7f3d0;
+            --text-light: #064e3b;
+            --text-light-2: #047857;
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glow-color: rgba(34, 197, 94, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        /* ===== DARK MODE (default) ===== */
+        [data-theme="dark"] body {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        [data-theme="dark"] .glass {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        [data-theme="dark"] .glass-strong {
+            background: rgba(10, 20, 15, 0.7);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        [data-theme="dark"] .section-bg {
+            background: var(--bg-dark-2);
+        }
+
+        [data-theme="dark"] .text-muted {
+            color: var(--text-dark-2);
+        }
+
+        [data-theme="dark"] .text-heading {
+            color: var(--text-dark);
+        }
+
+        [data-theme="dark"] .bg-page {
+            background: var(--bg-dark);
+        }
+
+        [data-theme="dark"] .nav-scrolled {
+            background: rgba(6, 14, 10, 0.85) !important;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        /* ===== LIGHT MODE ===== */
+        [data-theme="light"] body {
+            background: var(--bg-light);
+            color: var(--text-light);
+        }
+
+        [data-theme="light"] .glass {
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        [data-theme="light"] .glass-strong {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+
+        [data-theme="light"] .section-bg {
+            background: var(--bg-light-2);
+        }
+
+        [data-theme="light"] .text-muted {
+            color: var(--text-light-2);
+        }
+
+        [data-theme="light"] .text-heading {
+            color: var(--text-light);
+        }
+
+        [data-theme="light"] .bg-page {
+            background: var(--bg-light);
+        }
+
+        [data-theme="light"] .nav-scrolled {
+            background: rgba(240, 253, 244, 0.9) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-ring {
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .loader-bar-track {
+            width: 200px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            margin-top: 32px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.15s linear;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== CANVAS BACKGROUNDS ===== */
+        #heroCanvas,
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #heroCanvas {
+            z-index: 0;
+        }
+
+        #particleCanvas {
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        /* ===== GLOW EFFECTS ===== */
+        .glow-box {
+            box-shadow: 0 0 30px var(--glow-color), 0 0 60px rgba(var(--primary-rgb), 0.1);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 40px rgba(var(--primary-rgb), 0.3);
+        }
+
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--accent), var(--primary));
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: blur(12px);
+        }
+
+        .glow-btn:hover::before {
+            opacity: 1;
+        }
+
+        .glow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.35);
+        }
+
+        /* ===== CARD 3D TILT ===== */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease;
+        }
+
+        .tilt-card:hover {
+            box-shadow: 0 20px 60px rgba(var(--primary-rgb), 0.15), 0 0 40px var(--glow-color);
+        }
+
+        .tilt-card .card-icon {
+            transition: transform 0.4s ease, color 0.3s ease;
+        }
+
+        .tilt-card:hover .card-icon {
+            transform: translateZ(30px) scale(1.1);
+            color: var(--primary);
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== COUNTER ===== */
+        .counter-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ===== BEFORE/AFTER SLIDER ===== */
+        .ba-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: ew-resize;
+            user-select: none;
+        }
+
+        .ba-container img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .ba-after {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .ba-slider-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: white;
+            transform: translateX(-50%);
+            z-index: 5;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+        }
+
+        .ba-slider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            color: #333;
+            font-size: 14px;
+        }
+
+        .ba-label {
+            position: absolute;
+            top: 12px;
+            z-index: 4;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .ba-label-before {
+            left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+        }
+
+        .ba-label-after {
+            right: 12px;
+            background: rgba(var(--primary-rgb), 0.8);
+            color: white;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* ===== PARALLAX ===== */
+        .parallax-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            inset: -20%;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        /* ===== FLOATING SHAPES ===== */
+        .floating-shape {
+            position: absolute;
+            pointer-events: none;
+            animation: floatShape 6s ease-in-out infinite;
+        }
+
+        @keyframes floatShape {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            33% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+
+            66% {
+                transform: translateY(10px) rotate(-3deg);
+            }
+        }
+
+        /* ===== THEME SWITCHER PANEL ===== */
+        #themePanel {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%) translateX(100%);
+            z-index: 1000;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #themePanel.open {
+            transform: translateY(-50%) translateX(0);
+        }
+
+        #themeToggle {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1001;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px 0 0 12px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        #themeToggle.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* ===== MOBILE NAV ===== */
+        #mobileMenu {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #mobileMenu.open {
+            pointer-events: all;
+            opacity: 1;
+        }
+
+        #mobileMenu .menu-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+        }
+
+        #mobileMenu .menu-content {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            padding: 80px 32px 32px;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #mobileMenu.open .menu-content {
+            transform: translateX(0);
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(var(--primary-rgb), 0.3);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(var(--primary-rgb), 0.5);
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 9000;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== SOUND TOGGLE ===== */
+        .sound-indicator {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 800;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .sound-indicator:hover {
+            transform: scale(1.1);
+        }
+
+        .sound-bars {
+            display: flex;
+            gap: 2px;
+            align-items: flex-end;
+            height: 16px;
+        }
+
+        .sound-bars span {
+            width: 3px;
+            background: currentColor;
+            border-radius: 2px;
+            animation: soundBar 0.6s ease-in-out infinite alternate;
+        }
+
+        .sound-bars.muted span {
+            animation: none;
+            height: 3px !important;
+        }
+
+        .sound-bars span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .sound-bars span:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .sound-bars span:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .sound-bars span:nth-child(4) {
+            animation-delay: 0.45s;
+        }
+
+        @keyframes soundBar {
+            0% {
+                height: 4px;
+            }
+
+            100% {
+                height: 16px;
+            }
+        }
+
+        /* ===== UTILITY ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.4);
+            }
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* ===== RESPONSIVE HELPERS ===== */
+        @media (max-width: 768px) {
+            .ba-container {
+                height: 280px !important;
+            }
+
+            #themeToggle {
+                display: none;
+            }
+
+            #themePanel {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-page font-body">
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <p class="mt-6 text-sm tracking-widest uppercase" style="color: var(--text-dark-2);">Loading Theme</p>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loaderBar"></div>
+        </div>
+    </div>
+
+    <!-- ===== BACKGROUND CANVASES ===== -->
+    <canvas id="heroCanvas"></canvas>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" role="navigation"
+        aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-3 group" aria-label="Home">
+                    <div class="w-9 h-9 rounded-lg flex items-center justify-center text-white font-display font-bold text-sm transition-transform duration-300 group-hover:scale-110"
+                        style="background: var(--primary);">
+                        <span id="navLogoIcon"><i class="fa-solid fa-leaf"></i></span>
+                    </div>
+                    <span id="navTitle"
+                        class="font-display font-bold text-lg text-heading hidden sm:block">EcoVerse</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#about"
+                        class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-heading transition-colors duration-200">About</a>
+                    <a href="#features"
+                        class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-heading transition-colors duration-200">Features</a>
+                    <a href="#stats"
+                        class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-heading transition-colors duration-200">Impact</a>
+                    <a href="#story"
+                        class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-heading transition-colors duration-200">Stories</a>
+                    <a href="#gallery"
+                        class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-heading transition-colors duration-200">Gallery</a>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark/Light Toggle -->
+                    <button id="modeToggle"
+                        class="w-10 h-10 rounded-full glass flex items-center justify-center text-muted hover:text-heading transition-all duration-200"
+                        aria-label="Toggle dark/light mode">
+                        <i class="fa-solid fa-sun text-sm"></i>
+                    </button>
+                    <!-- CTA Button (desktop) -->
+                    <a href="#cta"
+                        class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300 glow-btn"
+                        style="background: var(--primary);">
+                        <span id="navCtaText">Join Us</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn"
+                        class="md:hidden w-10 h-10 rounded-full glass flex items-center justify-center text-muted hover:text-heading"
+                        aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div id="mobileMenu" aria-hidden="true">
+        <div class="menu-backdrop" id="menuBackdrop"></div>
+        <div class="menu-content glass-strong">
+            <div class="flex flex-col gap-2">
+                <a href="#about"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-muted hover:text-heading hover:bg-white/5 transition-all">About</a>
+                <a href="#features"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-muted hover:text-heading hover:bg-white/5 transition-all">Features</a>
+                <a href="#stats"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-muted hover:text-heading hover:bg-white/5 transition-all">Impact</a>
+                <a href="#story"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-muted hover:text-heading hover:bg-white/5 transition-all">Stories</a>
+                <a href="#gallery"
+                    class="mobile-nav-link px-4 py-3 rounded-xl text-base font-medium text-muted hover:text-heading hover:bg-white/5 transition-all">Gallery</a>
+                <div class="mt-4 pt-4 border-t" style="border-color: var(--glass-border);">
+                    <a href="#cta"
+                        class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white"
+                        style="background: var(--primary);">
+                        <span id="mobileCtaText">Join Us</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== THEME SWITCHER PANEL ===== -->
+    <button id="themeToggle" class="glass-strong text-muted hover:text-heading" aria-label="Open theme switcher"
+        title="Show themes">
+        <i class="fa-solid fa-palette" style="color: var(--primary);"></i>
+    </button>
+    <div id="themePanel" class="glass-strong rounded-l-2xl p-4 w-52" role="region" aria-label="Theme switcher">
+        <p class="text-xs font-semibold tracking-widest uppercase text-muted mb-3">Quick Themes</p>
+        <div id="themeButtons" class="flex flex-col gap-2"></div>
+    </div>
+
+    <!-- ===== SOUND TOGGLE ===== -->
+    <div class="sound-indicator glass" id="soundToggle" aria-label="Toggle sound effects" title="Sound Effects">
+        <div class="sound-bars muted" id="soundBars">
+            <span style="height:8px"></span>
+            <span style="height:14px"></span>
+            <span style="height:6px"></span>
+            <span style="height:12px"></span>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main id="mainContent" style="opacity:0; transition: opacity 0.5s ease;">
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center px-4 pt-20 overflow-hidden">
+            <!-- Floating decorative shapes -->
+            <div class="floating-shape w-20 h-20 rounded-full top-1/4 left-[10%] opacity-10"
+                style="background: var(--primary); animation-delay: 0s;"></div>
+            <div class="floating-shape w-14 h-14 rounded-xl top-1/3 right-[15%] opacity-10 rotate-45"
+                style="background: var(--accent); animation-delay: 2s;"></div>
+            <div class="floating-shape w-24 h-24 rounded-full bottom-1/4 left-[20%] opacity-5"
+                style="background: var(--primary); animation-delay: 4s;"></div>
+            <div class="floating-shape w-10 h-10 rounded-lg bottom-1/3 right-[10%] opacity-10 rotate-12"
+                style="background: var(--secondary); animation-delay: 1s;"></div>
+
+            <div class="relative z-10 text-center max-w-4xl mx-auto">
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold tracking-wider uppercase glass mb-8"
+                        style="color: var(--primary);">
+                        <i id="heroBadgeIcon" class="fa-solid fa-seedling"></i>
+                        <span id="heroBadgeText">Building a Greener Tomorrow</span>
+                    </span>
+                </div>
+                <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-7xl leading-tight text-heading reveal glow-text"
+                    style="transition-delay: 0.25s;">
+                    <span id="heroTitle">Sustainable Future</span><br>
+                    <span class="inline-block mt-2 animate-gradient bg-clip-text text-transparent"
+                        style="background-image: linear-gradient(135deg, var(--primary), var(--accent), var(--primary-light)); -webkit-background-clip: text;"
+                        id="heroTitleAccent">Starts With You</span>
+                </h1>
+                <p class="mt-6 text-base sm:text-lg md:text-xl max-w-2xl mx-auto text-muted reveal"
+                    style="transition-delay: 0.4s;" id="heroSubtitle">
+                    Join millions of changemakers working together to protect our planet, conserve resources, and build
+                    a thriving future for generations to come.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 reveal"
+                    style="transition-delay: 0.55s;">
+                    <a href="#cta"
+                        class="glow-btn px-8 py-4 rounded-2xl font-semibold text-white text-base flex items-center gap-2"
+                        style="background: var(--primary);" data-sound="click">
+                        <span id="heroCtaText">Take Action Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#about"
+                        class="glass px-8 py-4 rounded-2xl font-semibold text-muted hover:text-heading text-base flex items-center gap-2 transition-all duration-300 hover:border-opacity-20"
+                        data-sound="click">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </a>
+                </div>
+                <!-- Hero Image -->
+                <div class="mt-16 reveal-scale" style="transition-delay: 0.7s;">
+                    <div class="relative rounded-2xl overflow-hidden glow-box max-w-3xl mx-auto"
+                        style="aspect-ratio: 16/8;">
+                        <img id="heroImage" src="https://picsum.photos/seed/eco-hero/1200/600" alt="Hero visual"
+                            class="w-full h-full object-cover">
+                        <div class="absolute inset-0"
+                            style="background: linear-gradient(to top, var(--bg-dark) 0%, transparent 50%);"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Scroll indicator -->
+            <div
+                class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted animate-bounce">
+                <span class="text-xs tracking-widest uppercase">Scroll</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section-bg relative py-24 sm:py-32 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                    <div class="reveal-left">
+                        <div class="relative rounded-2xl overflow-hidden" style="aspect-ratio: 4/3;">
+                            <img id="aboutImage" src="https://picsum.photos/seed/eco-about/800/600" alt="About visual"
+                                class="w-full h-full object-cover">
+                            <div class="absolute inset-0"
+                                style="background: linear-gradient(135deg, rgba(var(--primary-rgb),0.2), transparent);">
+                            </div>
+                            <!-- Decorative stat box -->
+                            <div class="absolute bottom-4 left-4 glass rounded-xl p-4 flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white text-sm"
+                                    style="background: var(--primary);">
+                                    <i id="aboutStatIcon" class="fa-solid fa-globe"></i>
+                                </div>
+                                <div>
+                                    <p class="text-heading font-bold text-lg" id="aboutStatValue">195</p>
+                                    <p class="text-muted text-xs" id="aboutStatLabel">Countries Involved</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reveal-right">
+                        <span class="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+                            style="color: var(--primary);" id="aboutLabel">About The Mission</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-heading leading-tight"
+                            id="aboutTitle">Redefining Sustainability for the Modern Age</h2>
+                        <p class="mt-6 text-muted leading-relaxed text-base" id="aboutText">
+                            We believe that true sustainability goes beyond recycling and reducing carbon footprints.
+                            It's about fundamentally rethinking how we live, work, and interact with our environment.
+                            Our approach combines cutting-edge technology with time-tested wisdom to create solutions
+                            that are both innovative and deeply rooted in ecological principles.
+                        </p>
+                        <p class="mt-4 text-muted leading-relaxed text-base" id="aboutText2">
+                            From urban vertical farms to community-driven rewilding projects, we're building a network
+                            of changemakers who prove that a thriving economy and a healthy planet aren't just
+                            compatible — they're inseparable.
+                        </p>
+                        <div class="mt-8 flex flex-wrap gap-3" id="aboutTags">
+                            <span class="glass px-4 py-2 rounded-full text-sm font-medium text-muted"><i
+                                    class="fa-solid fa-check mr-2" style="color: var(--primary);"></i>Carbon
+                                Neutral</span>
+                            <span class="glass px-4 py-2 rounded-full text-sm font-medium text-muted"><i
+                                    class="fa-solid fa-check mr-2" style="color: var(--primary);"></i>Community
+                                Driven</span>
+                            <span class="glass px-4 py-2 rounded-full text-sm font-medium text-muted"><i
+                                    class="fa-solid fa-check mr-2" style="color: var(--primary);"></i>Science
+                                Based</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section id="features" class="relative py-24 sm:py-32 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto reveal">
+                    <span class="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+                        style="color: var(--primary);" id="featuresLabel">What We Do</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heading" id="featuresTitle">Our Core
+                        Initiatives</h2>
+                    <p class="mt-4 text-muted text-base" id="featuresSubtitle">Discover the pillars of our approach to
+                        creating lasting, meaningful change.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-14" id="featuresGrid">
+                    <!-- Features injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTICS SECTION -->
+        <section id="stats" class="section-bg relative py-24 sm:py-32 px-4 overflow-hidden">
+            <div class="absolute inset-0 opacity-5"
+                style="background: radial-gradient(ellipse at center, var(--primary), transparent 70%);"></div>
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="text-center max-w-2xl mx-auto reveal">
+                    <span class="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+                        style="color: var(--primary);" id="statsLabel">Our Impact</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heading" id="statsTitle">Numbers That
+                        Tell a Story</h2>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-14" id="statsGrid">
+                    <!-- Stats injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STORY / BEFORE-AFTER SECTION -->
+        <section id="story" class="relative py-24 sm:py-32 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto reveal">
+                    <span class="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+                        style="color: var(--primary);" id="storyLabel">Real Change</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heading" id="storyTitle">See the
+                        Transformation</h2>
+                    <p class="mt-4 text-muted text-base" id="storySubtitle">Drag the slider to witness the impact of our
+                        initiatives firsthand.</p>
+                </div>
+                <div class="mt-14 max-w-4xl mx-auto reveal-scale">
+                    <div class="ba-container" style="height: 400px;" id="baSlider">
+                        <img src="" alt="Before" class="ba-before" id="baBeforeImg">
+                        <div class="ba-after">
+                            <img src="" alt="After" class="ba-after" id="baAfterImg">
+                        </div>
+                        <div class="ba-slider-line" id="baLine"></div>
+                        <div class="ba-slider-handle" id="baHandle"><i class="fa-solid fa-arrows-left-right"></i></div>
+                        <span class="ba-label ba-label-before" id="baBeforeLabel">Before</span>
+                        <span class="ba-label ba-label-after" id="baAfterLabel">After</span>
+                    </div>
+                </div>
+                <div class="mt-10 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div class="reveal-left glass rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-heading" id="storyLeftTitle">The Challenge</h3>
+                        <p class="mt-3 text-muted text-sm leading-relaxed" id="storyLeftText">Decades of industrial
+                            neglect had left this landscape barren and contaminated. Local communities suffered from
+                            poor air quality, degraded soil, and disappearing wildlife habitats.</p>
+                    </div>
+                    <div class="reveal-right glass rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-heading" id="storyRightTitle">The Result</h3>
+                        <p class="mt-3 text-muted text-sm leading-relaxed" id="storyRightText">After three years of
+                            dedicated restoration efforts, native vegetation returned, water systems were purified, and
+                            over 120 species of wildlife made this area their home once again.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION -->
+        <section id="gallery" class="section-bg relative py-24 sm:py-32 px-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto reveal">
+                    <span class="inline-block text-xs font-semibold tracking-widest uppercase mb-4"
+                        style="color: var(--primary);" id="galleryLabel">Visual Stories</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heading" id="galleryTitle">Moments of
+                        Impact</h2>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-14" id="galleryGrid">
+                    <!-- Gallery injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PARALLAX QUOTE SECTION -->
+        <section class="parallax-section relative py-32 sm:py-40 px-4" id="parallaxSection">
+            <div class="parallax-bg" id="parallaxBg"></div>
+            <div class="absolute inset-0" style="background: rgba(0,0,0,0.6);"></div>
+            <div class="relative z-10 max-w-3xl mx-auto text-center reveal">
+                <i class="fa-solid fa-quote-left text-3xl mb-6" style="color: var(--primary); opacity: 0.6;"></i>
+                <blockquote class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white leading-snug"
+                    id="quoteText">
+                    The greatest threat to our planet is the belief that someone else will save it.
+                </blockquote>
+                <p class="mt-6 text-white/60 text-base font-medium" id="quoteAuthor">— Robert Swan, Polar Explorer</p>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section id="cta" class="relative py-24 sm:py-32 px-4 overflow-hidden">
+            <div class="absolute inset-0 opacity-10"
+                style="background: radial-gradient(ellipse at 30% 50%, var(--primary), transparent 60%), radial-gradient(ellipse at 70% 50%, var(--accent), transparent 60%);">
+            </div>
+            <div class="max-w-3xl mx-auto text-center relative z-10 reveal">
+                <div class="glass-strong rounded-3xl p-10 sm:p-16 glow-box">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white text-2xl mx-auto mb-6 pulse-glow"
+                        style="background: var(--primary);" id="ctaIcon">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-heading" id="ctaTitle">Ready to Make a
+                        Difference?</h2>
+                    <p class="mt-4 text-muted text-base max-w-lg mx-auto" id="ctaText">Every action counts. Join our
+                        global community of changemakers and help us build a future worth fighting for.</p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+                        <button
+                            class="glow-btn px-8 py-4 rounded-2xl font-semibold text-white text-base flex items-center gap-2"
+                            style="background: var(--primary);" id="ctaPrimaryBtn" data-sound="click">
+                            <span id="ctaPrimaryText">Get Started</span>
+                            <i class="fa-solid fa-rocket"></i>
+                        </button>
+                        <button
+                            class="glass px-8 py-4 rounded-2xl font-semibold text-muted hover:text-heading text-base flex items-center gap-2 transition-all duration-300"
+                            id="ctaSecondaryBtn" data-sound="click">
+                            <span id="ctaSecondaryText">Share This Mission</span>
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="section-bg relative py-16 px-4" role="contentinfo">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                    <!-- Brand -->
+                    <div class="lg:col-span-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-9 h-9 rounded-lg flex items-center justify-center text-white text-sm"
+                                style="background: var(--primary);">
+                                <i id="footerLogoIcon" class="fa-solid fa-leaf"></i>
+                            </div>
+                            <span class="font-display font-bold text-lg text-heading" id="footerBrand">EcoVerse</span>
+                        </div>
+                        <p class="text-muted text-sm leading-relaxed" id="footerDescription">Empowering communities
+                            worldwide to create lasting environmental change through innovation, education, and
+                            collective action.</p>
+                        <div class="flex gap-3 mt-6" id="footerSocials">
+                            <a href="#"
+                                class="w-9 h-9 rounded-full glass flex items-center justify-center text-muted hover:text-heading transition-all duration-200"
+                                aria-label="Twitter"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+                            <a href="#"
+                                class="w-9 h-9 rounded-full glass flex items-center justify-center text-muted hover:text-heading transition-all duration-200"
+                                aria-label="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+                            <a href="#"
+                                class="w-9 h-9 rounded-full glass flex items-center justify-center text-muted hover:text-heading transition-all duration-200"
+                                aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                            <a href="#"
+                                class="w-9 h-9 rounded-full glass flex items-center justify-center text-muted hover:text-heading transition-all duration-200"
+                                aria-label="YouTube"><i class="fa-brands fa-youtube text-sm"></i></a>
+                        </div>
+                    </div>
+                    <!-- Quick Links -->
+                    <div>
+                        <h4 class="font-display font-semibold text-heading text-sm mb-4">Quick Links</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#about"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">About
+                                    Us</a></li>
+                            <li><a href="#features"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Initiatives</a>
+                            </li>
+                            <li><a href="#gallery"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Gallery</a>
+                            </li>
+                            <li><a href="#cta"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Get
+                                    Involved</a></li>
+                        </ul>
+                    </div>
+                    <!-- Resources -->
+                    <div>
+                        <h4 class="font-display font-semibold text-heading text-sm mb-4">Resources</h4>
+                        <ul class="space-y-3">
+                            <li><a href="#"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Research
+                                    Papers</a></li>
+                            <li><a href="#"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Annual
+                                    Reports</a></li>
+                            <li><a href="#"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Educational
+                                    Guides</a></li>
+                            <li><a href="#"
+                                    class="text-muted text-sm hover:text-heading transition-colors duration-200">Partner
+                                    Network</a></li>
+                        </ul>
+                    </div>
+                    <!-- Newsletter -->
+                    <div>
+                        <h4 class="font-display font-semibold text-heading text-sm mb-4">Stay Updated</h4>
+                        <p class="text-muted text-sm mb-4">Get the latest updates on our initiatives delivered to your
+                            inbox.</p>
+                        <form class="flex gap-2"
+                            onsubmit="event.preventDefault(); showToast('Subscribed successfully!');">
+                            <input type="email" placeholder="Your email" required
+                                class="flex-1 px-4 py-2.5 rounded-xl text-sm glass bg-transparent text-heading outline-none focus:ring-2 transition-all duration-200"
+                                style="--tw-ring-color: var(--primary);" aria-label="Email address">
+                            <button type="submit"
+                                class="px-4 py-2.5 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:opacity-90"
+                                style="background: var(--primary);" data-sound="click">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+                    style="border-top: 1px solid var(--glass-border);">
+                    <p class="text-muted text-xs" id="footerCopyright">2025 EcoVerse. All rights reserved.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-muted text-xs hover:text-heading transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-muted text-xs hover:text-heading transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div class="toast glass-strong text-heading" id="toast"></div>
+
+    <script>
+        // =============================================================
+        // ===================== THEME CONFIGURATION ====================
+        // =============================================================
+        // TO CUSTOMIZE: Edit any theme object below, or create a new one.
+        // Then call applyTheme('yourThemeKey') to activate it.
+        // =============================================================
+
+        const THEME_CONFIG = {
+
+            /* ---------- SUSTAINABLE FUTURE ---------- */
+            sustainable: {
+                id: 'sustainable',
+                name: 'Sustainable Future',
+                emoji: '',
+                colors: {
+                    primary: '#22c55e', primaryRgb: '34,197,94',
+                    primaryLight: '#4ade80', primaryDark: '#16a34a',
+                    secondary: '#059669', secondaryRgb: '5,150,105',
+                    accent: '#f59e0b', accentRgb: '245,158,11',
+                    bgDark: '#060e0a', bgDark2: '#0c1a12', bgDark3: '#122418',
+                    bgLight: '#f0fdf4', bgLight2: '#dcfce7',
+                    textDark: '#ecfdf5', textDark2: '#a7f3d0',
+                    textLight: '#064e3b', textLight2: '#047857',
+                    glowColor: 'rgba(34,197,94,0.25)',
+                    particleColor: '34,197,94',
+                },
+                canvasStyle: 'orbs', // 'orbs' | 'waves' | 'matrix' | 'bubbles' | 'snow'
+                content: {
+                    brand: 'EcoVerse',
+                    navIcon: 'fa-solid fa-leaf',
+                    heroBadge: { icon: 'fa-solid fa-seedling', text: 'Building a Greener Tomorrow' },
+                    heroTitle: 'Sustainable Future',
+                    heroTitleAccent: 'Starts With You',
+                    heroSubtitle: 'Join millions of changemakers working together to protect our planet, conserve resources, and build a thriving future for generations to come.',
+                    heroCta: 'Take Action Now',
+                    navCta: 'Join Us',
+                    about: {
+                        label: 'About The Mission',
+                        title: 'Redefining Sustainability for the Modern Age',
+                        text: 'We believe that true sustainability goes beyond recycling and reducing carbon footprints. It\'s about fundamentally rethinking how we live, work, and interact with our environment. Our approach combines cutting-edge technology with time-tested wisdom.',
+                        text2: 'From urban vertical farms to community-driven rewilding projects, we\'re building a network of changemakers who prove that a thriving economy and a healthy planet aren\'t just compatible — they\'re inseparable.',
+                        statIcon: 'fa-solid fa-globe', statValue: '195', statLabel: 'Countries Involved',
+                        tags: ['Carbon Neutral', 'Community Driven', 'Science Based'],
+                        image: 'https://picsum.photos/seed/sust-about/800/600',
+                    },
+                    features: {
+                        label: 'What We Do', title: 'Our Core Initiatives',
+                        subtitle: 'Discover the pillars of our approach to creating lasting, meaningful change.',
+                        cards: [
+                            { icon: 'fa-solid fa-solar-panel', title: 'Clean Energy', desc: 'Transitioning communities to 100% renewable energy sources through solar, wind, and innovative storage solutions.' },
+                            { icon: 'fa-solid fa-recycle', title: 'Circular Economy', desc: 'Eliminating waste through smart design, reuse systems, and industrial symbiosis networks.' },
+                            { icon: 'fa-solid fa-tree', title: 'Reforestation', desc: 'Planting 10 billion trees by 2030 through our global network of verified reforestation partners.' },
+                            { icon: 'fa-solid fa-droplet', title: 'Water Stewardship', desc: 'Protecting watersheds and deploying decentralized water purification systems in vulnerable regions.' },
+                            { icon: 'fa-solid fa-wheat-awn', title: 'Regenerative Agriculture', desc: 'Transforming farming practices to restore soil health, increase biodiversity, and sequester carbon.' },
+                            { icon: 'fa-solid fa-graduation-cap', title: 'Education', desc: 'Empowering the next generation with sustainability literacy through schools, workshops, and digital platforms.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Our Impact', title: 'Numbers That Tell a Story',
+                        items: [
+                            { value: 2400000, suffix: '+', label: 'Trees Planted', icon: 'fa-solid fa-tree' },
+                            { value: 850, suffix: 'K', label: 'Tons CO2 Offset', icon: 'fa-solid fa-cloud' },
+                            { value: 120, suffix: '+', label: 'Countries Active', icon: 'fa-solid fa-earth-americas' },
+                            { value: 5, suffix: 'M+', label: 'Lives Impacted', icon: 'fa-solid fa-heart' },
+                        ]
+                    },
+                    story: {
+                        label: 'Real Change', title: 'See the Transformation',
+                        subtitle: 'Drag the slider to witness the impact of our initiatives firsthand.',
+                        beforeImg: 'https://picsum.photos/seed/sust-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/sust-after/1000/500',
+                        beforeLabel: 'Barren Land 2020', afterLabel: 'Restored 2024',
+                        leftTitle: 'The Challenge', leftText: 'Decades of industrial neglect had left this landscape barren and contaminated. Local communities suffered from poor air quality, degraded soil, and disappearing wildlife habitats.',
+                        rightTitle: 'The Result', rightText: 'After three years of dedicated restoration efforts, native vegetation returned, water systems were purified, and over 120 species of wildlife made this area their home once again.',
+                    },
+                    gallery: {
+                        label: 'Visual Stories', title: 'Moments of Impact',
+                        items: [
+                            { src: 'https://picsum.photos/seed/sust-g1/600/400', caption: 'Community tree planting event' },
+                            { src: 'https://picsum.photos/seed/sust-g2/600/400', caption: 'Solar panel installation' },
+                            { src: 'https://picsum.photos/seed/sust-g3/600/400', caption: 'Urban garden harvest' },
+                            { src: 'https://picsum.photos/seed/sust-g4/600/400', caption: 'Ocean cleanup dive' },
+                            { src: 'https://picsum.photos/seed/sust-g5/600/400', caption: 'Wildlife monitoring' },
+                            { src: 'https://picsum.photos/seed/sust-g6/600/400', caption: 'Youth education workshop' },
+                        ]
+                    },
+                    quote: { text: 'The greatest threat to our planet is the belief that someone else will save it.', author: 'Robert Swan, Polar Explorer' },
+                    cta: {
+                        icon: 'fa-solid fa-hand-holding-heart',
+                        title: 'Ready to Make a Difference?',
+                        text: 'Every action counts. Join our global community of changemakers and help us build a future worth fighting for.',
+                        primaryText: 'Get Started', secondaryText: 'Share This Mission',
+                    },
+                    footer: {
+                        description: 'Empowering communities worldwide to create lasting environmental change through innovation, education, and collective action.',
+                        copyright: '2025 EcoVerse. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/sust-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/sust-para/1600/900',
+                }
+            },
+
+            /* ---------- AI IN DAILY LIFE ---------- */
+            ai: {
+                id: 'ai',
+                name: 'AI in Daily Life',
+                colors: {
+                    primary: '#06d6a0', primaryRgb: '6,214,160',
+                    primaryLight: '#3dffc2', primaryDark: '#04a67d',
+                    secondary: '#118ab2', secondaryRgb: '17,138,178',
+                    accent: '#ffd166', accentRgb: '255,209,102',
+                    bgDark: '#050a14', bgDark2: '#0a1525', bgDark3: '#0f1f36',
+                    bgLight: '#f0f7ff', bgLight2: '#e0efff',
+                    textDark: '#e8f4f8', textDark2: '#7ec8d8',
+                    textLight: '#0a2540', textLight2: '#1a4a6e',
+                    glowColor: 'rgba(6,214,160,0.2)',
+                    particleColor: '6,214,160',
+                },
+                canvasStyle: 'matrix',
+                content: {
+                    brand: 'NeuralLife',
+                    navIcon: 'fa-solid fa-brain',
+                    heroBadge: { icon: 'fa-solid fa-microchip', text: 'Intelligence Meets Everyday Living' },
+                    heroTitle: 'AI in Daily Life',
+                    heroTitleAccent: 'Smarter Living',
+                    heroSubtitle: 'From morning routines to creative breakthroughs, discover how artificial intelligence is quietly revolutionizing every aspect of how we live, work, and connect.',
+                    heroCta: 'Explore AI Tools',
+                    navCta: 'Discover',
+                    about: {
+                        label: 'Understanding AI',
+                        title: 'Demystifying Artificial Intelligence for Everyone',
+                        text: 'AI isn\'t just for tech companies and research labs anymore. It\'s in your phone, your car, your doctor\'s office, and your kitchen. We break down complex AI concepts into practical, actionable insights anyone can use.',
+                        text2: 'Our mission is to bridge the gap between AI innovation and everyday application, helping people harness these tools to save time, boost creativity, and solve real problems.',
+                        statIcon: 'fa-solid fa-users', statValue: '4.2B', statLabel: 'AI-Enabled Devices',
+                        tags: ['Practical AI', 'No-Code Tools', 'Privacy First'],
+                        image: 'https://picsum.photos/seed/ai-about/800/600',
+                    },
+                    features: {
+                        label: 'AI Applications', title: 'Where AI Touches Your Day',
+                        subtitle: 'Real-world applications that are already changing how we live.',
+                        cards: [
+                            { icon: 'fa-solid fa-house-signal', title: 'Smart Homes', desc: 'AI-powered assistants that learn your routines, optimize energy use, and create truly responsive living spaces.' },
+                            { icon: 'fa-solid fa-stethoscope', title: 'Health Monitoring', desc: 'Wearable AI that detects anomalies early, tracks mental wellness, and connects you with care before issues escalate.' },
+                            { icon: 'fa-solid fa-palette', title: 'Creative Tools', desc: 'Generate art, music, and writing with AI co-pilots that amplify human creativity without replacing it.' },
+                            { icon: 'fa-solid fa-language', title: 'Language Translation', desc: 'Real-time, context-aware translation that breaks down communication barriers across 100+ languages.' },
+                            { icon: 'fa-solid fa-route', title: 'Navigation', desc: 'Predictive routing that adapts to traffic, weather, and your personal schedule to save hours every week.' },
+                            { icon: 'fa-solid fa-cart-shopping', title: 'Personal Shopping', desc: 'AI curators that understand your taste, budget, and values to find products you\'ll actually love.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'AI Adoption', title: 'The Numbers Behind the Revolution',
+                        items: [
+                            { value: 77, suffix: '%', label: 'Use AI Daily', icon: 'fa-solid fa-chart-line' },
+                            { value: 40, suffix: '%', label: 'Time Saved on Tasks', icon: 'fa-solid fa-clock' },
+                            { value: 300, suffix: 'B+', label: 'AI Predictions/Day', icon: 'fa-solid fa-bolt' },
+                            { value: 2, suffix: 'T', label: 'Parameters in Top LLMs', icon: 'fa-solid fa-database' },
+                        ]
+                    },
+                    story: {
+                        label: 'Before & After AI', title: 'The Productivity Transformation',
+                        subtitle: 'See how AI integration transformed a typical workday.',
+                        beforeImg: 'https://picsum.photos/seed/ai-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/ai-after/1000/500',
+                        beforeLabel: 'Manual Workflow', afterLabel: 'AI-Augmented',
+                        leftTitle: 'Before AI Integration', leftText: 'Spending 6 hours on data analysis, 2 hours on email triage, and struggling to keep up with research. Creative work was pushed to evenings, leading to burnout.',
+                        rightTitle: 'After AI Integration', leftText: 'AI handles data analysis in 20 minutes, triages email automatically, and summarizes research. Creative work happens during peak hours with AI as a co-pilot.',
+                    },
+                    gallery: {
+                        label: 'AI in Action', title: 'See It Work',
+                        items: [
+                            { src: 'https://picsum.photos/seed/ai-g1/600/400', caption: 'AI-powered smart home interface' },
+                            { src: 'https://picsum.photos/seed/ai-g2/600/400', caption: 'Health monitoring dashboard' },
+                            { src: 'https://picsum.photos/seed/ai-g3/600/400', caption: 'Creative AI artwork' },
+                            { src: 'https://picsum.photos/seed/ai-g4/600/400', caption: 'Real-time translation' },
+                            { src: 'https://picsum.photos/seed/ai-g5/600/400', caption: 'Autonomous navigation' },
+                            { src: 'https://picsum.photos/seed/ai-g6/600/400', caption: 'AI shopping assistant' },
+                        ]
+                    },
+                    quote: { text: 'AI is the new electricity. Just as electricity transformed every industry 100 years ago, AI will now do the same.', author: 'Andrew Ng, AI Pioneer' },
+                    cta: {
+                        icon: 'fa-solid fa-wand-magic-sparkles',
+                        title: 'Ready to Work Smarter?',
+                        text: 'Get our free guide: 50 AI tools that save at least 1 hour per day. No coding required.',
+                        primaryText: 'Download Free Guide', secondaryText: 'Watch Demo',
+                    },
+                    footer: {
+                        description: 'Making artificial intelligence accessible, practical, and beneficial for everyone. No PhD required.',
+                        copyright: '2025 NeuralLife. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/ai-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/ai-para/1600/900',
+                }
+            },
+
+            /* ---------- WATER CONSERVATION ---------- */
+            water: {
+                id: 'water',
+                name: 'Water Conservation',
+                colors: {
+                    primary: '#0ea5e9', primaryRgb: '14,165,233',
+                    primaryLight: '#38bdf8', primaryDark: '#0284c7',
+                    secondary: '#06b6d4', secondaryRgb: '6,182,212',
+                    accent: '#f97316', accentRgb: '249,115,22',
+                    bgDark: '#040c18', bgDark2: '#081828', bgDark3: '#0c2438',
+                    bgLight: '#f0f9ff', bgLight2: '#e0f2fe',
+                    textDark: '#e0f2fe', textDark2: '#7dd3fc',
+                    textLight: '#0c4a6e', textLight2: '#0369a1',
+                    glowColor: 'rgba(14,165,233,0.2)',
+                    particleColor: '14,165,233',
+                },
+                canvasStyle: 'waves',
+                content: {
+                    brand: 'AquaGuard',
+                    navIcon: 'fa-solid fa-water',
+                    heroBadge: { icon: 'fa-solid fa-droplet', text: 'Every Drop Counts' },
+                    heroTitle: 'Water Conservation',
+                    heroTitleAccent: 'Save Every Drop',
+                    heroSubtitle: 'Only 1% of Earth\'s water is accessible freshwater. We\'re on a mission to protect it through innovation, education, and community action before it\'s too late.',
+                    heroCta: 'Conserve Now',
+                    navCta: 'Act Now',
+                    about: {
+                        label: 'The Water Crisis',
+                        title: 'A Crisis Running Silent',
+                        text: 'By 2025, two-thirds of the world\'s population may face water shortages. This isn\'t a distant threat — it\'s unfolding now in communities across every continent. Our rivers are drying, aquifers are depleting, and ecosystems are collapsing.',
+                        text2: 'But solutions exist. From smart irrigation to wastewater recycling, we have the technology. What we need is the will to act — and that starts with awareness.',
+                        statIcon: 'fa-solid fa-faucet-drip', statValue: '2B', statLabel: 'People Lack Safe Water',
+                        tags: ['Zero Waste Water', 'Smart Irrigation', 'Community Action'],
+                        image: 'https://picsum.photos/seed/water-about/800/600',
+                    },
+                    features: {
+                        label: 'Our Solutions', title: 'How We Save Water',
+                        subtitle: 'Practical, scalable approaches to water conservation.',
+                        cards: [
+                            { icon: 'fa-solid fa-faucet', title: 'Smart Monitoring', desc: 'IoT sensors that detect leaks in real-time, saving up to 30% of household water waste.' },
+                            { icon: 'fa-solid fa-cloud-rain', title: 'Rainwater Harvesting', desc: 'Simple collection systems that can provide 50% of a household\'s annual water needs.' },
+                            { icon: 'fa-solid fa-seedling', title: 'Drought-Resistant Crops', desc: 'Developing crop varieties that thrive with 60% less water while maintaining yield.' },
+                            { icon: 'fa-solid fa-arrows-spin', title: 'Water Recycling', desc: 'Closed-loop systems that purify and reuse water for agriculture and industry.' },
+                            { icon: 'fa-solid fa-school', title: 'Education Programs', desc: 'Teaching water literacy in schools to create a generation that values every drop.' },
+                            { icon: 'fa-solid fa-handshake', title: 'Policy Advocacy', desc: 'Working with governments to implement fair water pricing and conservation mandates.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Water Impact', title: 'Our Conservation Record',
+                        items: [
+                            { value: 18, suffix: 'B L', label: 'Water Saved', icon: 'fa-solid fa-droplet' },
+                            { value: 45000, suffix: '+', label: 'Leaks Fixed', icon: 'fa-solid fa-wrench' },
+                            { value: 340, suffix: '+', label: 'Communities Served', icon: 'fa-solid fa-people-group' },
+                            { value: 92, suffix: '%', label: 'Recycling Rate', icon: 'fa-solid fa-arrows-spin' },
+                        ]
+                    },
+                    story: {
+                        label: 'Restoration', title: 'From Dry to Thriving',
+                        subtitle: 'See how our watershed restoration brought a dying river back to life.',
+                        beforeImg: 'https://picsum.photos/seed/water-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/water-after/1000/500',
+                        beforeLabel: 'Dried Riverbed 2019', afterLabel: 'Restored 2024',
+                        leftTitle: 'A River Lost', leftText: 'The Narmada tributary had been dry for 8 months a year due to over-extraction and deforestation. Local farming collapsed, and 15 villages faced water scarcity.',
+                        rightTitle: 'A River Reborn', rightText: 'After community-led watershed management, check dam construction, and afforestation, the river now flows year-round. Farmland productivity increased 300%.',
+                    },
+                    gallery: {
+                        label: 'Water Stories', title: 'Drops of Change',
+                        items: [
+                            { src: 'https://picsum.photos/seed/water-g1/600/400', caption: 'Rainwater harvesting system' },
+                            { src: 'https://picsum.photos/seed/water-g2/600/400', caption: 'River cleanup drive' },
+                            { src: 'https://picsum.photos/seed/water-g3/600/400', caption: 'Smart irrigation field' },
+                            { src: 'https://picsum.photos/seed/water-g4/600/400', caption: 'Water testing lab' },
+                            { src: 'https://picsum.photos/seed/water-g5/600/400', caption: 'School awareness program' },
+                            { src: 'https://picsum.photos/seed/water-g6/600/400', caption: 'Restored wetland' },
+                        ]
+                    },
+                    quote: { text: 'Water is the driving force of all nature. When the well is dry, we learn the worth of water.', author: 'Leonardo da Vinci' },
+                    cta: {
+                        icon: 'fa-solid fa-droplet',
+                        title: 'Pledge to Save Water',
+                        text: 'Take our 30-day water conservation challenge. Small changes, massive collective impact.',
+                        primaryText: 'Take the Pledge', secondaryText: 'Calculate Your Usage',
+                    },
+                    footer: {
+                        description: 'Protecting our most precious resource through technology, education, and community power.',
+                        copyright: '2025 AquaGuard. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/water-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/water-para/1600/900',
+                }
+            },
+
+            /* ---------- MENTAL HEALTH ---------- */
+            mentalHealth: {
+                id: 'mentalHealth',
+                name: 'Mental Health',
+                colors: {
+                    primary: '#f472b6', primaryRgb: '244,114,182',
+                    primaryLight: '#f9a8d4', primaryDark: '#ec4899',
+                    secondary: '#c084fc', secondaryRgb: '192,132,252',
+                    accent: '#fbbf24', accentRgb: '251,191,36',
+                    bgDark: '#120a18', bgDark2: '#1a1024', bgDark3: '#221630',
+                    bgLight: '#fdf2f8', bgLight2: '#fce7f3',
+                    textDark: '#fce7f3', textDark2: '#d8a8c8',
+                    textLight: '#831843', textLight2: '#9d174d',
+                    glowColor: 'rgba(244,114,182,0.2)',
+                    particleColor: '244,114,182',
+                },
+                canvasStyle: 'orbs',
+                content: {
+                    brand: 'MindSpace',
+                    navIcon: 'fa-solid fa-heart-pulse',
+                    heroBadge: { icon: 'fa-solid fa-brain', text: 'Your Mind Matters' },
+                    heroTitle: 'Mental Health',
+                    heroTitleAccent: 'Healing Together',
+                    heroSubtitle: 'Breaking the silence around mental health. Find resources, community, and support — because asking for help isn\'t weakness, it\'s courage.',
+                    heroCta: 'Find Support',
+                    navCta: 'Get Help',
+                    about: {
+                        label: 'Why It Matters',
+                        title: 'One in Four of Us Is Struggling',
+                        text: 'Mental health conditions affect more than 970 million people worldwide, yet treatment gaps exceed 75% in most countries. Stigma, cost, and lack of access create invisible walls between people and the help they need.',
+                        text2: 'We\'re tearing down those walls. Through free digital tools, peer support networks, and advocacy, we\'re making mental healthcare accessible, affordable, and stigma-free.',
+                        statIcon: 'fa-solid fa-hand-holding-heart', statValue: '970M', statLabel: 'People Affected Globally',
+                        tags: ['Stigma Free', 'Accessible Care', 'Peer Support'],
+                        image: 'https://picsum.photos/seed/mental-about/800/600',
+                    },
+                    features: {
+                        label: 'Support Tools', title: 'How We Help',
+                        subtitle: 'Resources designed with empathy, backed by science.',
+                        cards: [
+                            { icon: 'fa-solid fa-comments', title: 'Peer Support', desc: 'Anonymous group sessions moderated by trained peers who understand what you\'re going through.' },
+                            { icon: 'fa-solid fa-mobile-screen', title: 'Wellness Apps', desc: 'Free mood tracking, guided meditation, and CBT exercises available in 40+ languages.' },
+                            { icon: 'fa-solid fa-phone', title: 'Crisis Hotline', desc: '24/7 confidential support line staffed by licensed counselors. No wait, no cost, no judgment.' },
+                            { icon: 'fa-solid fa-book-open', title: 'Psychoeducation', desc: 'Easy-to-understand guides on conditions, treatments, and coping strategies written by clinicians.' },
+                            { icon: 'fa-solid fa-building', title: 'Workplace Programs', desc: 'Training managers and HR teams to create mentally healthy work environments.' },
+                            { icon: 'fa-solid fa-bullhorn', title: 'Advocacy', desc: 'Campaigning for policy changes that fund mental health services and protect patient rights.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Our Reach', title: 'Support in Numbers',
+                        items: [
+                            { value: 3200000, suffix: '+', label: 'Sessions Provided', icon: 'fa-solid fa-comments' },
+                            { value: 98, suffix: '%', label: 'User Satisfaction', icon: 'fa-solid fa-star' },
+                            { value: 45, suffix: '+', label: 'Countries Reached', icon: 'fa-solid fa-earth-americas' },
+                            { value: 180000, suffix: '+', label: 'Crisis Interventions', icon: 'fa-solid fa-life-ring' },
+                        ]
+                    },
+                    story: {
+                        label: 'Recovery Stories', title: 'Journey to Wellness',
+                        subtitle: 'Real stories of recovery — names changed to protect privacy.',
+                        beforeImg: 'https://picsum.photos/seed/mental-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/mental-after/1000/500',
+                        beforeLabel: 'Struggling 2021', afterLabel: 'Thriving 2024',
+                        leftTitle: 'The Breaking Point', leftText: 'After years of silently battling anxiety and depression, Sarah hit rock bottom. Unable to work, isolated from friends, and convinced she was beyond help.',
+                        rightTitle: 'The Comeback', rightText: 'Through our peer support program and therapy access, Sarah rebuilt her life. She now runs a support group of her own and recently completed her first marathon.',
+                    },
+                    gallery: {
+                        label: 'Community', title: 'Together We Heal',
+                        items: [
+                            { src: 'https://picsum.photos/seed/mental-g1/600/400', caption: 'Group therapy session' },
+                            { src: 'https://picsum.photos/seed/mental-g2/600/400', caption: 'Wellness workshop' },
+                            { src: 'https://picsum.photos/seed/mental-g3/600/400', caption: 'Mindfulness in nature' },
+                            { src: 'https://picsum.photos/seed/mental-g4/600/400', caption: 'Community walk' },
+                            { src: 'https://picsum.photos/seed/mental-g5/600/400', caption: 'Art therapy' },
+                            { src: 'https://picsum.photos/seed/mental-g6/600/400', caption: 'Awareness campaign' },
+                        ]
+                    },
+                    quote: { text: 'You don\'t have to control your thoughts. You just have to stop letting them control you.', author: 'Dan Millman' },
+                    cta: {
+                        icon: 'fa-solid fa-heart',
+                        title: 'You Are Not Alone',
+                        text: 'Whatever you\'re feeling right now is valid. Reach out — we\'re here, and we care.',
+                        primaryText: 'Talk to Someone Now', secondaryText: 'Take a Self-Assessment',
+                    },
+                    footer: {
+                        description: 'Making mental health support accessible, stigma-free, and available to everyone, everywhere.',
+                        copyright: '2025 MindSpace. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/mental-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/mental-para/1600/900',
+                }
+            },
+
+            /* ---------- ANIMAL WELFARE ---------- */
+            animal: {
+                id: 'animal',
+                name: 'Animal Welfare',
+                colors: {
+                    primary: '#f59e0b', primaryRgb: '245,158,11',
+                    primaryLight: '#fbbf24', primaryDark: '#d97706',
+                    secondary: '#92400e', secondaryRgb: '146,64,14',
+                    accent: '#ef4444', accentRgb: '239,68,68',
+                    bgDark: '#100c06', bgDark2: '#1a1408', bgDark3: '#241c0c',
+                    bgLight: '#fffbeb', bgLight2: '#fef3c7',
+                    textDark: '#fef3c7', textDark2: '#d4a856',
+                    textLight: '#78350f', textLight2: '#92400e',
+                    glowColor: 'rgba(245,158,11,0.2)',
+                    particleColor: '245,158,11',
+                },
+                canvasStyle: 'bubbles',
+                content: {
+                    brand: 'WildGuard',
+                    navIcon: 'fa-solid fa-paw',
+                    heroBadge: { icon: 'fa-solid fa-shield-dog', text: 'Protecting Every Species' },
+                    heroTitle: 'Animal Welfare',
+                    heroTitleAccent: 'Voice for the Voiceless',
+                    heroSubtitle: 'From rescuing stray animals to fighting wildlife trafficking, we stand as a shield between the vulnerable and those who exploit them.',
+                    heroCta: 'Adopt or Donate',
+                    navCta: 'Help Now',
+                    about: {
+                        label: 'Our Mission',
+                        title: 'Defending Those Who Cannot Defend Themselves',
+                        text: 'An estimated 1 trillion animals are killed for food each year, while millions more suffer in puppy mills, testing labs, and entertainment industries. Wildlife populations have declined 69% since 1970.',
+                        text2: 'We work on every front: rescue operations, policy reform, habitat protection, and public education. Every animal deserves a life free from suffering, and we won\'t stop until that\'s a reality.',
+                        statIcon: 'fa-solid fa-paw', statValue: '50K+', statLabel: 'Animals Rescued',
+                        tags: ['No Kill Policy', 'Habitat Protection', 'Anti-Trafficking'],
+                        image: 'https://picsum.photos/seed/animal-about/800/600',
+                    },
+                    features: {
+                        label: 'Our Programs', title: 'How We Protect Animals',
+                        subtitle: 'Comprehensive welfare programs covering rescue, reform, and rehabilitation.',
+                        cards: [
+                            { icon: 'fa-solid fa-house-chimney-medical', title: 'Rescue Shelters', desc: 'Operating 120+ no-kill shelters providing medical care, rehabilitation, and adoption services.' },
+                            { icon: 'fa-solid fa-gavel', title: 'Legal Advocacy', desc: 'Fighting for stronger animal protection laws and prosecuting cruelty cases in court.' },
+                            { icon: 'fa-solid fa-tree', title: 'Habitat Conservation', desc: 'Protecting and restoring critical ecosystems to ensure wildlife has space to thrive.' },
+                            { icon: 'fa-solid fa-magnifying-glass', title: 'Anti-Trafficking', desc: 'Undercover operations targeting wildlife trafficking networks that trade in endangered species.' },
+                            { icon: 'fa-solid fa-utensils', title: 'Plant-Based Transition', desc: 'Helping communities and institutions shift toward plant-based food systems to reduce animal suffering.' },
+                            { icon: 'fa-solid fa-graduation-cap', title: 'Compassion Education', desc: 'School programs teaching empathy, responsible pet ownership, and respect for all living beings.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Our Impact', title: 'Changing Animals\' Lives',
+                        items: [
+                            { value: 50000, suffix: '+', label: 'Animals Rescued', icon: 'fa-solid fa-paw' },
+                            { value: 120, suffix: '+', label: 'Active Shelters', icon: 'fa-solid fa-house' },
+                            { value: 35, suffix: 'K', label: 'Adoptions/Year', icon: 'fa-solid fa-heart' },
+                            { value: 200, suffix: '+', label: 'Laws Changed', icon: 'fa-solid fa-gavel' },
+                        ]
+                    },
+                    story: {
+                        label: 'Rescue Stories', title: 'From Suffering to Safety',
+                        subtitle: 'Drag the slider to see the transformation.',
+                        beforeImg: 'https://picsum.photos/seed/animal-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/animal-after/1000/500',
+                        beforeLabel: 'Rescued 2022', afterLabel: 'Adopted 2023',
+                        leftTitle: 'Found Abandoned', leftText: 'Luna was found malnourished, terrified, and alone in an abandoned warehouse. She had clearly been used for breeding and discarded when she was no longer profitable.',
+                        rightTitle: 'Loved Forever', rightText: 'After 6 months of rehabilitation and socialization, Luna found her forever home with a family who adores her. She now spends her days playing in a garden and sleeping on a warm bed.',
+                    },
+                    gallery: {
+                        label: 'Rescue Gallery', title: 'Faces of Hope',
+                        items: [
+                            { src: 'https://picsum.photos/seed/animal-g1/600/400', caption: 'Shelter puppies' },
+                            { src: 'https://picsum.photos/seed/animal-g2/600/400', caption: 'Wildlife release' },
+                            { src: 'https://picsum.photos/seed/animal-g3/600/400', caption: 'Marine rescue' },
+                            { src: 'https://picsum.photos/seed/animal-g4/600/400', caption: 'Sanctuary life' },
+                            { src: 'https://picsum.photos/seed/animal-g5/600/400', caption: 'Adoption day' },
+                            { src: 'https://picsum.photos/seed/animal-g6/600/400', caption: 'Rehabilitation center' },
+                        ]
+                    },
+                    quote: { text: 'The greatness of a nation and its moral progress can be judged by the way its animals are treated.', author: 'Mahatma Gandhi' },
+                    cta: {
+                        icon: 'fa-solid fa-paw',
+                        title: 'Be Their Voice',
+                        text: 'Adopt, donate, volunteer, or simply share — every action creates ripples of compassion.',
+                        primaryText: 'Adopt a Friend', secondaryText: 'Donate Now',
+                    },
+                    footer: {
+                        description: 'Standing between the vulnerable and those who exploit them. Every animal deserves protection.',
+                        copyright: '2025 WildGuard. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/animal-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/animal-para/1600/900',
+                }
+            },
+
+            /* ---------- GENDER EQUALITY ---------- */
+            gender: {
+                id: 'gender',
+                name: 'Gender Equality',
+                colors: {
+                    primary: '#ec4899', primaryRgb: '236,72,153',
+                    primaryLight: '#f472b6', primaryDark: '#db2777',
+                    secondary: '#a855f7', secondaryRgb: '168,85,247',
+                    accent: '#f59e0b', accentRgb: '245,158,11',
+                    bgDark: '#100814', bgDark2: '#1a0e22', bgDark3: '#241430',
+                    bgLight: '#fdf2f8', bgLight2: '#fce7f3',
+                    textDark: '#fce7f3', textDark2: '#d8a0c0',
+                    textLight: '#831843', textLight2: '#9d174d',
+                    glowColor: 'rgba(236,72,153,0.2)',
+                    particleColor: '236,72,153',
+                },
+                canvasStyle: 'orbs',
+                content: {
+                    brand: 'EqualRise',
+                    navIcon: 'fa-solid fa-venus-mars',
+                    heroBadge: { icon: 'fa-solid fa-scale-balanced', text: 'Equality Is Not Optional' },
+                    heroTitle: 'Gender Equality',
+                    heroTitleAccent: 'Breaking Barriers',
+                    heroSubtitle: 'When we unlock the potential of half the world\'s population, everyone benefits. We\'re fighting for equal rights, equal pay, and equal representation.',
+                    heroCta: 'Join the Movement',
+                    navCta: 'Stand With Us',
+                    about: {
+                        label: 'Why Equality',
+                        title: 'The Unfinished Revolution',
+                        text: 'Women earn 77 cents for every dollar men earn. Only 26% of parliamentarians worldwide are women. 1 in 3 women experiences gender-based violence. These aren\'t just statistics — they\'re systemic failures affecting billions.',
+                        text2: 'Gender equality isn\'t a women\'s issue. It\'s a human issue. When women thrive, economies grow, communities stabilize, and innovation accelerates.',
+                        statIcon: 'fa-solid fa-scale-balanced', statValue: '77c', statLabel: 'Per Dollar Men Earn',
+                        tags: ['Equal Pay', 'Zero Violence', 'Leadership Access'],
+                        image: 'https://picsum.photos/seed/gender-about/800/600',
+                    },
+                    features: {
+                        label: 'Our Work', title: 'Pathways to Equality',
+                        subtitle: 'Multi-dimensional approaches to achieving true gender parity.',
+                        cards: [
+                            { icon: 'fa-solid fa-briefcase', title: 'Workplace Equity', desc: 'Auditing pay gaps, reforming hiring practices, and creating inclusive workplace cultures.' },
+                            { icon: 'fa-solid fa-book', title: 'Education Access', desc: 'Scholarships and mentorship programs keeping 500K+ girls in school across 30 countries.' },
+                            { icon: 'fa-solid fa-shield-halved', title: 'Safety & Justice', desc: 'Legal aid, safe houses, and advocacy for survivors of gender-based violence.' },
+                            { icon: 'fa-solid fa-landmark', title: 'Political Participation', desc: 'Training and supporting women candidates to increase representation in government.' },
+                            { icon: 'fa-solid fa-coins', title: 'Financial Inclusion', desc: 'Microfinance, digital banking access, and entrepreneurship training for women in underserved communities.' },
+                            { icon: 'fa-solid fa-bullhorn', title: 'Media Representation', desc: 'Challenging stereotypes in media and promoting authentic, diverse storytelling.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Progress', title: 'The Shift We\'re Creating',
+                        items: [
+                            { value: 500000, suffix: '+', label: 'Girls in School', icon: 'fa-solid fa-graduation-cap' },
+                            { value: 1200, suffix: '+', label: 'Companies Audited', icon: 'fa-solid fa-building' },
+                            { value: 85, suffix: '+', label: 'Laws Influenced', icon: 'fa-solid fa-gavel' },
+                            { value: 34000, suffix: '+', label: 'Leaders Trained', icon: 'fa-solid fa-user-tie' },
+                        ]
+                    },
+                    story: {
+                        label: 'Impact Stories', title: 'Transformed Lives',
+                        subtitle: 'Real stories of empowerment from our programs.',
+                        beforeImg: 'https://picsum.photos/seed/gender-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/gender-after/1000/500',
+                        beforeLabel: 'Denied Education', afterLabel: 'College Graduate',
+                        leftTitle: 'Barriers Everywhere', leftText: 'Amina was pulled out of school at 12. By 16, she was married. By 18, she had two children and no prospects beyond subsistence farming.',
+                        rightTitle: 'Breaking Through', rightText: 'Through our education re-entry program, Amina completed her diploma, started a tailoring business, and now employs 15 other women from her village.',
+                    },
+                    gallery: {
+                        label: 'Movement', title: 'Faces of Change',
+                        items: [
+                            { src: 'https://picsum.photos/seed/gender-g1/600/400', caption: 'Women in leadership' },
+                            { src: 'https://picsum.photos/seed/gender-g2/600/400', caption: 'Education workshop' },
+                            { src: 'https://picsum.photos/seed/gender-g3/600/400', caption: 'Rights march' },
+                            { src: 'https://picsum.photos/seed/gender-g4/600/400', caption: 'Entrepreneurship fair' },
+                            { src: 'https://picsum.photos/seed/gender-g5/600/400', caption: 'Mentorship session' },
+                            { src: 'https://picsum.photos/seed/gender-g6/600/400', caption: 'Community gathering' },
+                        ]
+                    },
+                    quote: { text: 'There is no limit to what we, as women, can accomplish.', author: 'Michelle Obama' },
+                    cta: {
+                        icon: 'fa-solid fa-fist-raised',
+                        title: 'Stand for Equality',
+                        text: 'Whether you march, donate, mentor, or simply speak up — your action matters.',
+                        primaryText: 'Take Action', secondaryText: 'Share Stories',
+                    },
+                    footer: {
+                        description: 'Fighting for a world where gender never determines destiny. Equality is a right, not a privilege.',
+                        copyright: '2025 EqualRise. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/gender-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/gender-para/1600/900',
+                }
+            },
+
+            /* ---------- SMART CITY ---------- */
+            smartCity: {
+                id: 'smartCity',
+                name: 'Smart City',
+                colors: {
+                    primary: '#14b8a6', primaryRgb: '20,184,166',
+                    primaryLight: '#2dd4bf', primaryDark: '#0d9488',
+                    secondary: '#0891b2', secondaryRgb: '8,145,178',
+                    accent: '#f59e0b', accentRgb: '245,158,11',
+                    bgDark: '#060f14', bgDark2: '#0a1a22', bgDark3: '#0e2530',
+                    bgLight: '#f0fdfa', bgLight2: '#ccfbf1',
+                    textDark: '#ccfbf1', textDark2: '#5eead4',
+                    textLight: '#134e4a', textLight2: '#115e59',
+                    glowColor: 'rgba(20,184,166,0.2)',
+                    particleColor: '20,184,166',
+                },
+                canvasStyle: 'matrix',
+                content: {
+                    brand: 'UrbanPulse',
+                    navIcon: 'fa-solid fa-city',
+                    heroBadge: { icon: 'fa-solid fa-tower-broadcast', text: 'Cities of Tomorrow' },
+                    heroTitle: 'Smart City',
+                    heroTitleAccent: 'Intelligent Urban Living',
+                    heroSubtitle: 'Reimagining urban spaces with IoT, AI, and data-driven design to create cities that are cleaner, safer, and more livable for everyone.',
+                    heroCta: 'Explore Solutions',
+                    navCta: 'Discover',
+                    about: {
+                        label: 'The Urban Challenge',
+                        title: 'Building Cities That Think',
+                        text: 'By 2050, 68% of humanity will live in cities. Today\'s urban infrastructure simply can\'t handle that growth. Traffic, pollution, energy waste, and housing crises are symptoms of cities built for the past.',
+                        text2: 'Smart cities use sensors, data analytics, and AI to optimize everything from traffic flow to waste collection, creating urban environments that adapt to their residents\' needs in real time.',
+                        statIcon: 'fa-solid fa-building', statValue: '68%', statLabel: 'Urban by 2050',
+                        tags: ['IoT Powered', 'Data Driven', 'Citizen First'],
+                        image: 'https://picsum.photos/seed/smartcity-about/800/600',
+                    },
+                    features: {
+                        label: 'Smart Solutions', title: 'The Intelligent City Stack',
+                        subtitle: 'Layer by layer, building cities that work for people.',
+                        cards: [
+                            { icon: 'fa-solid fa-traffic-light', title: 'Smart Traffic', desc: 'AI-controlled signals reduce commute times by 30% and cut emissions from idling vehicles.' },
+                            { icon: 'fa-solid fa-bolt', title: 'Energy Grids', desc: 'Decentralized smart grids that balance renewable energy supply and demand in real time.' },
+                            { icon: 'fa-solid fa-trash-can', title: 'Waste Management', desc: 'Sensor-equipped bins trigger collection only when full, cutting fuel use by 40%.' },
+                            { icon: 'fa-solid fa-video', title: 'Public Safety', desc: 'Computer vision systems that detect incidents, manage crowds, and optimize emergency response.' },
+                            { icon: 'fa-solid fa-bus', title: 'Transit Networks', desc: 'Integrated mobility platforms combining buses, bikes, and ride-shares with seamless payments.' },
+                            { icon: 'fa-solid fa-chart-column', title: 'Open Data', desc: 'Citizen-facing dashboards providing transparency on air quality, noise, and city services.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Smart Metrics', title: 'Measuring Urban Intelligence',
+                        items: [
+                            { value: 30, suffix: '%', label: 'Less Traffic', icon: 'fa-solid fa-car' },
+                            { value: 40, suffix: '%', label: 'Energy Saved', icon: 'fa-solid fa-bolt' },
+                            { value: 25, suffix: '%', label: 'Cleaner Air', icon: 'fa-solid fa-wind' },
+                            { value: 85, suffix: '+', label: 'Cities Deploying', icon: 'fa-solid fa-globe' },
+                        ]
+                    },
+                    story: {
+                        label: 'Transformation', title: 'From Congested to Connected',
+                        subtitle: 'See how smart infrastructure transformed this city district.',
+                        beforeImg: 'https://picsum.photos/seed/smart-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/smart-after/1000/500',
+                        beforeLabel: '2019 Gridlock', afterLabel: '2024 Smart District',
+                        leftTitle: 'The Old Way', leftText: 'Average commute: 90 minutes. Frequent flooding from poor drainage. Streetlights on 24/7 burning excess energy. Waste piling up between collections.',
+                        rightTitle: 'The Smart Way', rightText: 'Average commute: 35 minutes. AI-managed drainage prevents flooding. Adaptive lighting saves 60% energy. Waste collection optimized by fill-level sensors.',
+                    },
+                    gallery: {
+                        label: 'Smart Infrastructure', title: 'City of the Future',
+                        items: [
+                            { src: 'https://picsum.photos/seed/smart-g1/600/400', caption: 'Smart intersection' },
+                            { src: 'https://picsum.photos/seed/smart-g2/600/400', caption: 'Solar-powered district' },
+                            { src: 'https://picsum.photos/seed/smart-g3/600/400', caption: 'IoT sensor network' },
+                            { src: 'https://picsum.photos/seed/smart-g4/600/400', caption: 'Autonomous transit' },
+                            { src: 'https://picsum.photos/seed/smart-g5/600/400', caption: 'Green building' },
+                            { src: 'https://picsum.photos/seed/smart-g6/600/400', caption: 'Data command center' },
+                        ]
+                    },
+                    quote: { text: 'The city of the future is not a place you go to — it\'s a place that responds to you.', author: 'Rohan Silva, Urban Tech Pioneer' },
+                    cta: {
+                        icon: 'fa-solid fa-city',
+                        title: 'Build Smarter Cities',
+                        text: 'Access our open-source smart city toolkit and join the global network of urban innovators.',
+                        primaryText: 'Get the Toolkit', secondaryText: 'View Case Studies',
+                    },
+                    footer: {
+                        description: 'Designing cities that think, adapt, and serve their people. The future of urban living starts with data.',
+                        copyright: '2025 UrbanPulse. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/smartcity-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/smartcity-para/1600/900',
+                }
+            },
+
+            /* ---------- CLEAN WATER & SANITATION ---------- */
+            cleanWater: {
+                id: 'cleanWater',
+                name: 'Clean Water',
+                colors: {
+                    primary: '#38bdf8', primaryRgb: '56,189,248',
+                    primaryLight: '#7dd3fc', primaryDark: '#0284c7',
+                    secondary: '#0ea5e9', secondaryRgb: '14,165,233',
+                    accent: '#34d399', accentRgb: '52,211,153',
+                    bgDark: '#040d18', bgDark2: '#081a28', bgDark3: '#0c2738',
+                    bgLight: '#f0f9ff', bgLight2: '#e0f2fe',
+                    textDark: '#e0f2fe', textDark2: '#7dd3fc',
+                    textLight: '#0c4a6e', textLight2: '#075985',
+                    glowColor: 'rgba(56,189,248,0.2)',
+                    particleColor: '56,189,248',
+                },
+                canvasStyle: 'bubbles',
+                content: {
+                    brand: 'PureFlow',
+                    navIcon: 'fa-solid fa-glass-water-droplet',
+                    heroBadge: { icon: 'fa-solid fa-faucet-drip', text: 'Water Is a Human Right' },
+                    heroTitle: 'Clean Water',
+                    heroTitleAccent: 'Sanitation for All',
+                    heroSubtitle: '2 billion people still lack safe drinking water. We\'re engineering solutions — from solar-powered purification to community sanitation systems — that change that number.',
+                    heroCta: 'Fund a Well',
+                    navCta: 'Donate',
+                    about: {
+                        label: 'The Crisis',
+                        title: 'The Most Basic Need, The Biggest Gap',
+                        text: 'More people have cell phones than toilets. Diarrheal diseases from contaminated water kill 1.4 million children annually. This is a solvable problem — we have the technology, we need the funding and will.',
+                        text2: 'Our approach: community-owned water systems that are affordable, maintainable, and built to last. No charity dependency, just sustainable infrastructure.',
+                        statIcon: 'fa-solid fa-glass-water', statValue: '2B', statLabel: 'Lack Safe Water',
+                        tags: ['Community Owned', 'Solar Powered', 'Zero Chemicals'],
+                        image: 'https://picsum.photos/seed/cleanwater-about/800/600',
+                    },
+                    features: {
+                        label: 'Our Solutions', title: 'How We Deliver Clean Water',
+                        subtitle: 'Appropriate technology for every context.',
+                        cards: [
+                            { icon: 'fa-solid fa-sun', title: 'Solar Purification', desc: 'UV-powered systems that purify 10,000 liters daily without electricity grids or chemicals.' },
+                            { icon: 'fa-solid fa-faucet', title: 'Community Wells', desc: 'Deep-well installations with hand pumps and solar pumps, serving 500+ people per well.' },
+                            { icon: 'fa-solid fa-toilet', title: 'Sanitation Blocks', desc: 'Community toilet and washing facilities with waste-to-energy biogas systems.' },
+                            { icon: 'fa-solid fa-vial', title: 'Water Testing', desc: 'Mobile testing labs that monitor water quality and alert communities to contamination.' },
+                            { icon: 'fa-solid fa-chalkboard-user', title: 'Hygiene Training', desc: 'Teaching handwashing, water storage, and sanitation practices that prevent disease transmission.' },
+                            { icon: 'fa-solid fa-wrench', title: 'Maintenance Training', desc: 'Local technicians trained to repair and maintain systems, ensuring long-term sustainability.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Impact', title: 'Water Delivered',
+                        items: [
+                            { value: 8500, suffix: '+', label: 'Wells Built', icon: 'fa-solid fa-faucet-drip' },
+                            { value: 4, suffix: 'M+', label: 'People Served', icon: 'fa-solid fa-people-group' },
+                            { value: 99, suffix: '%', label: 'Water Quality Pass', icon: 'fa-solid fa-check-circle' },
+                            { value: 68, suffix: '%', label: 'Disease Reduction', icon: 'fa-solid fa-heart-pulse' },
+                        ]
+                    },
+                    story: {
+                        label: 'Before & After', title: 'Clean Water Changes Everything',
+                        subtitle: 'See the transformation in Kibera community.',
+                        beforeImg: 'https://picsum.photos/seed/cleanwater-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/cleanwater-after/1000/500',
+                        beforeLabel: 'Unsafe Source', afterLabel: 'Clean Tap Water',
+                        leftTitle: 'Walking for Water', leftText: 'Women and children walked 3 hours daily to fetch water from a contaminated river. Cholera outbreaks were routine. Children missed school constantly.',
+                        rightTitle: 'Water at the Doorstep', rightText: 'Solar-powered purification now provides clean water within 200 meters of every home. School attendance rose 40%. Cholera cases dropped to zero.',
+                    },
+                    gallery: {
+                        label: 'Field Work', title: 'On the Ground',
+                        items: [
+                            { src: 'https://picsum.photos/seed/clean-g1/600/400', caption: 'Well drilling' },
+                            { src: 'https://picsum.photos/seed/clean-g2/600/400', caption: 'Solar purification unit' },
+                            { src: 'https://picsum.photos/seed/clean-g3/600/400', caption: 'Sanitation block' },
+                            { src: 'https://picsum.photos/seed/clean-g4/600/400', caption: 'Water testing' },
+                            { src: 'https://picsum.photos/seed/clean-g5/600/400', caption: 'Hygiene workshop' },
+                            { src: 'https://picsum.photos/seed/clean-g6/600/400', caption: 'Community celebration' },
+                        ]
+                    },
+                    quote: { text: 'Access to safe water is a fundamental human need and, therefore, a basic human right.', author: 'Kofi Annan' },
+                    cta: {
+                        icon: 'fa-solid fa-glass-water-droplet',
+                        title: 'Fund Clean Water',
+                        text: '$30 provides one person with clean water for life. Your donation isn\'t charity — it\'s justice.',
+                        primaryText: 'Donate $30 Now', secondaryText: 'Sponsor a Well',
+                    },
+                    footer: {
+                        description: 'Engineering clean water and sanitation access for communities that need it most.',
+                        copyright: '2025 PureFlow. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/cleanwater-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/cleanwater-para/1600/900',
+                }
+            },
+
+            /* ---------- LIFE BELOW WATER ---------- */
+            ocean: {
+                id: 'ocean',
+                name: 'Life Below Water',
+                colors: {
+                    primary: '#0284c7', primaryRgb: '2,132,199',
+                    primaryLight: '#38bdf8', primaryDark: '#0369a1',
+                    secondary: '#065f46', secondaryRgb: '6,95,70',
+                    accent: '#22d3ee', accentRgb: '34,211,238',
+                    bgDark: '#030b14', bgDark2: '#061420', bgDark3: '#0a1e30',
+                    bgLight: '#ecfeff', bgLight2: '#cffafe',
+                    textDark: '#cffafe', textDark2: '#67e8f9',
+                    textLight: '#164e63', textLight2: '#155e75',
+                    glowColor: 'rgba(2,132,199,0.25)',
+                    particleColor: '2,132,199',
+                },
+                canvasStyle: 'waves',
+                content: {
+                    brand: 'DeepBlue',
+                    navIcon: 'fa-solid fa-fish',
+                    heroBadge: { icon: 'fa-solid fa-water', text: 'Protecting Our Oceans' },
+                    heroTitle: 'Life Below Water',
+                    heroTitleAccent: 'Defend the Deep',
+                    heroSubtitle: 'Oceans produce 50% of our oxygen, absorb 30% of CO2, and host 80% of all life on Earth. Yet we\'re destroying them faster than they can recover.',
+                    heroCta: 'Protect Oceans',
+                    navCta: 'Act Now',
+                    about: {
+                        label: 'Ocean Crisis',
+                        title: 'The Silent Collapse',
+                        text: '8 million tons of plastic enter oceans annually. 90% of large fish are gone. Coral reefs — home to 25% of marine life — could vanish by 2050. The ocean is dying, and we\'re looking the other way.',
+                        text2: 'We\'re building the largest citizen-science marine monitoring network, deploying plastic capture systems, and establishing marine protected areas with local communities.',
+                        statIcon: 'fa-solid fa-fish', statValue: '8M T', statLabel: 'Plastic Per Year',
+                        tags: ['Plastic Free Oceans', 'Coral Restoration', 'Marine Reserves'],
+                        image: 'https://picsum.photos/seed/ocean-about/800/600',
+                    },
+                    features: {
+                        label: 'Marine Programs', title: 'Saving Our Seas',
+                        subtitle: 'Science-driven ocean conservation at scale.',
+                        cards: [
+                            { icon: 'fa-solid fa-bottle-water', title: 'Plastic Capture', desc: 'Floating barriers and river interceptors that catch plastic before it reaches the open ocean.' },
+                            { icon: 'fa-solid fa-microscope', title: 'Coral Farming', desc: 'Growing heat-resistant coral fragments and transplanting them to degraded reef systems.' },
+                            { icon: 'fa-solid fa-satellite', title: 'Ocean Monitoring', desc: 'Satellite and drone surveillance tracking illegal fishing, pollution, and ecosystem health.' },
+                            { icon: 'fa-solid fa-shield', title: 'Marine Reserves', desc: 'Establishing no-take zones that allow fish populations and ecosystems to recover naturally.' },
+                            { icon: 'fa-solid fa-ship', title: 'Clean Shipping', desc: 'Partnering with shipping companies to reduce underwater noise, ballast water contamination, and emissions.' },
+                            { icon: 'fa-solid fa-children', title: 'Ocean Literacy', desc: 'Reaching 10 million students with marine education programs that create lifelong ocean advocates.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'Ocean Impact', title: 'Drops in the Ocean, Ripples of Change',
+                        items: [
+                            { value: 2500000, suffix: ' Kg', label: 'Plastic Removed', icon: 'fa-solid fa-recycle' },
+                            { value: 450, suffix: 'K m2', label: 'Coral Restored', icon: 'fa-solid fa-seedling' },
+                            { value: 28, suffix: '+', label: 'Marine Reserves', icon: 'fa-solid fa-shield' },
+                            { value: 10, suffix: 'M+', label: 'Students Reached', icon: 'fa-solid fa-graduation-cap' },
+                        ]
+                    },
+                    story: {
+                        label: 'Reef Recovery', title: 'From Bleached to Blooming',
+                        subtitle: 'Witness our largest coral restoration project.',
+                        beforeImg: 'https://picsum.photos/seed/ocean-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/ocean-after/1000/500',
+                        beforeLabel: 'Bleached 2020', afterLabel: 'Restored 2024',
+                        leftTitle: 'Coral Graveyard', leftText: 'Rising sea temperatures caused mass bleaching across 15 hectares of reef. Fish populations collapsed, and the local fishing community lost their livelihood.',
+                        rightTitle: 'Living Reef Again', rightText: 'After planting 50,000 heat-resistant coral fragments, the reef is recovering. Fish populations are up 200%, and the community runs eco-tourism dives.',
+                    },
+                    gallery: {
+                        label: 'Marine World', title: 'Beauty Beneath the Surface',
+                        items: [
+                            { src: 'https://picsum.photos/seed/ocean-g1/600/400', caption: 'Coral restoration dive' },
+                            { src: 'https://picsum.photos/seed/ocean-g2/600/400', caption: 'Plastic cleanup boat' },
+                            { src: 'https://picsum.photos/seed/ocean-g3/600/400', caption: 'Sea turtle release' },
+                            { src: 'https://picsum.photos/seed/ocean-g4/600/400', caption: 'Marine research' },
+                            { src: 'https://picsum.photos/seed/ocean-g5/600/400', caption: 'Underwater photography' },
+                            { src: 'https://picsum.photos/seed/ocean-g6/600/400', caption: 'Reef monitoring' },
+                        ]
+                    },
+                    quote: { text: 'The sea, once it casts its spell, holds one in its net of wonder forever.', author: 'Jacques Cousteau' },
+                    cta: {
+                        icon: 'fa-solid fa-water',
+                        title: 'Be an Ocean Guardian',
+                        text: 'Reduce plastic, support marine reserves, or join a cleanup. Every wave starts with a single drop.',
+                        primaryText: 'Join a Cleanup', secondaryText: 'Adopt a Coral',
+                    },
+                    footer: {
+                        description: 'Protecting marine ecosystems through science, technology, and the power of community.',
+                        copyright: '2025 DeepBlue. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/ocean-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/ocean-para/1600/900',
+                }
+            },
+
+            /* ---------- STUDENT LIFE PORTAL ---------- */
+            student: {
+                id: 'student',
+                name: 'Student Life',
+                colors: {
+                    primary: '#f97316', primaryRgb: '249,115,22',
+                    primaryLight: '#fb923c', primaryDark: '#ea580c',
+                    secondary: '#dc2626', secondaryRgb: '220,38,38',
+                    accent: '#facc15', accentRgb: '250,204,21',
+                    bgDark: '#110c06', bgDark2: '#1c1408', bgDark3: '#271c0c',
+                    bgLight: '#fff7ed', bgLight2: '#ffedd5',
+                    textDark: '#ffedd5', textDark2: '#fdba74',
+                    textLight: '#7c2d12', textLight2: '#9a3412',
+                    glowColor: 'rgba(249,115,22,0.2)',
+                    particleColor: '249,115,22',
+                },
+                canvasStyle: 'bubbles',
+                content: {
+                    brand: 'CampusHub',
+                    navIcon: 'fa-solid fa-graduation-cap',
+                    heroBadge: { icon: 'fa-solid fa-book-open', text: 'Your College Companion' },
+                    heroTitle: 'Student Life',
+                    heroTitleAccent: 'Beyond the Classroom',
+                    heroSubtitle: 'Campus events, study resources, mental wellness, career prep, and community — everything a student needs in one beautifully organized platform.',
+                    heroCta: 'Explore Campus',
+                    navCta: 'Login',
+                    about: {
+                        label: 'Why CampusHub',
+                        title: 'College Is More Than Lectures',
+                        text: 'Between classes, assignments, social life, internships, and mental health, being a student is a full-time job with no training. Most students feel overwhelmed, isolated, or lost at some point.',
+                        text2: 'CampusHub connects you with everything your institution offers — clubs, tutoring, counseling, events, and career resources — in one place. No more digging through 15 different websites.',
+                        statIcon: 'fa-solid fa-users', statValue: '200K+', statLabel: 'Active Students',
+                        tags: ['All-in-One', 'Mental Wellness', 'Career Ready'],
+                        image: 'https://picsum.photos/seed/student-about/800/600',
+                    },
+                    features: {
+                        label: 'Platform Features', title: 'Everything You Need',
+                        subtitle: 'Built by students, for students.',
+                        cards: [
+                            { icon: 'fa-solid fa-calendar-days', title: 'Event Finder', desc: 'Discover campus events, club meetings, and workshops filtered by your interests and schedule.' },
+                            { icon: 'fa-solid fa-book', title: 'Study Resources', desc: 'Shared notes, past papers, study groups, and AI-powered tutoring matched to your courses.' },
+                            { icon: 'fa-solid fa-heart-pulse', title: 'Wellness Hub', desc: 'Mood tracking, meditation sessions, and direct booking with campus counselors — no wait, no stigma.' },
+                            { icon: 'fa-solid fa-briefcase', title: 'Career Launchpad', desc: 'Internship matching, resume builder, mock interviews, and alumni mentorship connections.' },
+                            { icon: 'fa-solid fa-utensils', title: 'Campus Services', desc: 'Real-time dining menus, laundry status, library seat availability, and shuttle tracking.' },
+                            { icon: 'fa-solid fa-people-group', title: 'Community Spaces', desc: 'Anonymous forums, interest-based groups, and peer support networks organized by major and year.' },
+                        ]
+                    },
+                    stats: {
+                        label: 'By the Numbers', title: 'CampusHub at a Glance',
+                        items: [
+                            { value: 200000, suffix: '+', label: 'Active Students', icon: 'fa-solid fa-user-graduate' },
+                            { value: 1500, suffix: '+', label: 'Campus Events/Month', icon: 'fa-solid fa-calendar' },
+                            { value: 95, suffix: '%', label: 'Satisfaction Rate', icon: 'fa-solid fa-star' },
+                            { value: 50, suffix: '+', label: 'Partner Colleges', icon: 'fa-solid fa-building-columns' },
+                        ]
+                    },
+                    story: {
+                        label: 'Student Stories', title: 'From Overwhelmed to On Track',
+                        subtitle: 'See how CampusHub transformed the student experience.',
+                        beforeImg: 'https://picsum.photos/seed/student-before/1000/500',
+                        afterImg: 'https://picsum.photos/seed/student-after/1000/500',
+                        beforeLabel: 'Semester 1 Chaos', afterLabel: 'Semester 3 Success',
+                        leftTitle: 'Drowning', leftText: 'Missing deadlines, no social life, no idea about campus resources. Felt like everyone else had it figured out except me.',
+                        rightTitle: 'Thriving', leftText: 'CampusHub connected me to a study group, found me a tutoring slot, and I discovered a hiking club that became my social anchor. GPA went from 2.1 to 3.6.',
+                    },
+                    gallery: {
+                        label: 'Campus Life', title: 'The Full Experience',
+                        items: [
+                            { src: 'https://picsum.photos/seed/student-g1/600/400', caption: 'Campus festival' },
+                            { src: 'https://picsum.photos/seed/student-g2/600/400', caption: 'Study group session' },
+                            { src: 'https://picsum.photos/seed/student-g3/600/400', caption: 'Hackathon night' },
+                            { src: 'https://picsum.photos/seed/student-g4/600/400', caption: 'Sports day' },
+                            { src: 'https://picsum.photos/seed/student-g5/600/400', caption: 'Career fair' },
+                            { src: 'https://picsum.photos/seed/student-g6/600/400', caption: 'Graduation ceremony' },
+                        ]
+                    },
+                    quote: { text: 'Education is not the filling of a pail, but the lighting of a fire.', author: 'W.B. Yeats' },
+                    cta: {
+                        icon: 'fa-solid fa-graduation-cap',
+                        title: 'Make the Most of College',
+                        text: 'Join 200,000+ students who are living their best campus life with CampusHub.',
+                        primaryText: 'Sign Up Free', secondaryText: 'Request for Your College',
+                    },
+                    footer: {
+                        description: 'The all-in-one student platform that turns campus chaos into campus confidence.',
+                        copyright: '2025 CampusHub. All rights reserved.',
+                    },
+                    heroImage: 'https://picsum.photos/seed/student-hero/1200/600',
+                    parallaxImage: 'https://picsum.photos/seed/student-para/1600/900',
+                }
+            },
+        };
+
+        // =============================================================
+        // ========================= APP STATE ==========================
+        // =============================================================
+
+        let currentThemeKey = 'sustainable';
+        let isDarkMode = true;
+        let soundEnabled = false;
+        let audioCtx = null;
+        let canvasAnimId = null;
+        let particleAnimId = null;
+
+        // =============================================================
+        // ==================== THEME APPLICATION =======================
+        // =============================================================
+
+        /** Apply a theme by key from THEME_CONFIG */
+        function applyTheme(key) {
+            const theme = THEME_CONFIG[key];
+            if (!theme) { console.warn('Theme not found:', key); return; }
+            currentThemeKey = key;
+            const c = theme.colors;
+            const ct = theme.content;
+            const root = document.documentElement;
+
+            // Set CSS variables
+            const vars = [
+                ['--primary', c.primary], ['--primary-rgb', c.primaryRgb],
+                ['--primary-light', c.primaryLight], ['--primary-dark', c.primaryDark],
+                ['--secondary', c.secondary], ['--secondary-rgb', c.secondaryRgb],
+                ['--accent', c.accent], ['--accent-rgb', c.accentRgb],
+                ['--bg-dark', c.bgDark], ['--bg-dark-2', c.bgDark2], ['--bg-dark-3', c.bgDark3],
+                ['--bg-light', c.bgLight], ['--bg-light-2', c.bgLight2],
+                ['--text-dark', c.textDark], ['--text-dark-2', c.textDark2],
+                ['--text-light', c.textLight], ['--text-light-2', c.textLight2],
+                ['--glow-color', c.glowColor],
+                ['--glass-bg', isDarkMode ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.55)'],
+                ['--glass-border', isDarkMode ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)'],
+            ];
+            vars.forEach(([k, v]) => root.style.setProperty(k, v));
+
+            // Update page title
+            document.title = `${ct.brand} — ${ct.heroTitle}`;
+
+            // Navbar
+            setText('navLogoIcon', `<i class="${ct.navIcon}"></i>`);
+            setText('navTitle', ct.brand);
+            setText('navCtaText', ct.navCta);
+            setText('mobileCtaText', ct.navCta);
+
+            // Hero
+            setText('heroBadgeIcon', `<i class="${ct.heroBadge.icon}"></i>`);
+            setText('heroBadgeText', ct.heroBadge.text);
+            setText('heroTitle', ct.heroTitle);
+            setText('heroTitleAccent', ct.heroTitleAccent);
+            setText('heroSubtitle', ct.heroSubtitle);
+            setText('heroCtaText', ct.heroCta);
+            setSrc('heroImage', ct.heroImage);
+
+            // About
+            setText('aboutLabel', ct.about.label);
+            setText('aboutTitle', ct.about.title);
+            setText('aboutText', ct.about.text);
+            setText('aboutText2', ct.about.text2);
+            setText('aboutStatIcon', `<i class="${ct.about.statIcon}"></i>`);
+            setText('aboutStatValue', ct.about.statValue);
+            setText('aboutStatLabel', ct.about.statLabel);
+            setSrc('aboutImage', ct.about.image);
+            // Tags
+            const tagsEl = document.getElementById('aboutTags');
+            if (tagsEl) {
+                tagsEl.innerHTML = ct.about.tags.map(t =>
+                    `<span class="glass px-4 py-2 rounded-full text-sm font-medium text-muted"><i class="fa-solid fa-check mr-2" style="color: var(--primary);"></i>${t}</span>`
+                ).join('');
+            }
+
+            // Features
+            setText('featuresLabel', ct.features.label);
+            setText('featuresTitle', ct.features.title);
+            setText('featuresSubtitle', ct.features.subtitle);
+            const fGrid = document.getElementById('featuresGrid');
+            if (fGrid) {
+                fGrid.innerHTML = ct.features.cards.map((card, i) => `
+      <div class="tilt-card glass rounded-2xl p-6 sm:p-8 reveal" style="transition-delay: ${i * 0.08}s;" data-sound="hover">
+        <div class="card-icon w-14 h-14 rounded-xl flex items-center justify-center text-2xl text-muted mb-5" style="background: rgba(var(--primary-rgb),0.1);">
+          <i class="${card.icon}"></i>
+        </div>
+        <h3 class="font-display font-bold text-lg text-heading">${card.title}</h3>
+        <p class="mt-3 text-muted text-sm leading-relaxed">${card.desc}</p>
+      </div>
+    `).join('');
+            }
+
+            // Stats
+            setText('statsLabel', ct.stats.label);
+            setText('statsTitle', ct.stats.title);
+            const sGrid = document.getElementById('statsGrid');
+            if (sGrid) {
+                sGrid.innerHTML = ct.stats.items.map((item, i) => `
+      <div class="glass rounded-2xl p-6 text-center reveal" style="transition-delay: ${i * 0.1}s;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-lg text-white mx-auto mb-4" style="background: rgba(var(--primary-rgb),0.15); color: var(--primary);">
+          <i class="${item.icon}"></i>
+        </div>
+        <div class="counter-value font-display font-bold text-3xl sm:text-4xl text-heading" data-target="${item.value}" data-suffix="${item.suffix}">0${item.suffix}</div>
+        <p class="mt-2 text-muted text-sm">${item.label}</p>
+      </div>
+    `).join('');
+            }
+
+            // Story / Before-After
+            setText('storyLabel', ct.story.label);
+            setText('storyTitle', ct.story.title);
+            setText('storySubtitle', ct.story.subtitle);
+            setSrc('baBeforeImg', ct.story.beforeImg);
+            setSrc('baAfterImg', ct.story.afterImg);
+            setText('baBeforeLabel', ct.story.beforeLabel);
+            setText('baAfterLabel', ct.story.afterLabel);
+            setText('storyLeftTitle', ct.story.leftTitle);
+            setText('storyLeftText', ct.story.leftText);
+            setText('storyRightTitle', ct.story.rightTitle);
+            setText('storyRightText', ct.story.rightText);
+
+            // Gallery
+            setText('galleryLabel', ct.gallery.label);
+            setText('galleryTitle', ct.gallery.title);
+            const gGrid = document.getElementById('galleryGrid');
+            if (gGrid) {
+                gGrid.innerHTML = ct.gallery.items.map((item, i) => `
+      <div class="gallery-item reveal-scale" style="transition-delay: ${i * 0.06}s; aspect-ratio: 3/2;" data-sound="hover">
+        <img src="${getThemedImageUrl(item.src, item.caption)}" alt="${item.caption}" loading="lazy">
+        <div class="gallery-overlay">
+          <p class="text-white text-sm font-medium">${item.caption}</p>
+        </div>
+      </div>
+    `).join('');
+            }
+
+            // Quote
+            setText('quoteText', ct.quote.text);
+            setText('quoteAuthor', `— ${ct.quote.author}`);
+
+            // Parallax
+            document.getElementById('parallaxBg').style.backgroundImage = `url(${getThemedImageUrl(ct.parallaxImage, 'parallax')})`;
+
+            // CTA
+            setText('ctaIcon', `<i class="${ct.cta.icon}"></i>`);
+            setText('ctaTitle', ct.cta.title);
+            setText('ctaText', ct.cta.text);
+            setText('ctaPrimaryText', ct.cta.primaryText);
+            setText('ctaSecondaryText', ct.cta.secondaryText);
+
+            // Footer
+            setText('footerLogoIcon', `<i class="${ct.navIcon}"></i>`);
+            setText('footerBrand', ct.brand);
+            setText('footerDescription', ct.footer.description);
+            setText('footerCopyright', ct.footer.copyright);
+
+            // Reset canvas
+            initCanvas(theme.canvasStyle, c.particleColor);
+
+            // Re-attach observers
+            setupScrollReveal();
+            setupCounters();
+            setupTiltCards();
+            setupSoundElements();
+
+            // Update theme buttons active state
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.key === key);
+            });
+
+            showToast(`Theme: ${theme.name}`);
+        }
+
+        /** Helper: set innerHTML if element exists */
+        function setText(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = val;
+        }
+        /** Keep seeded placeholders stable and guaranteed to load. */
+        function getThemedImageUrl(url, fallbackHint = '') {
+            if (!url || !url.includes('picsum.photos/seed/')) return url;
+            // Keep using seeded Picsum placeholders because they are reliable across environments.
+            return url;
+        }
+        function setSrc(id, val) {
+            const el = document.getElementById(id);
+            if (el) el.src = getThemedImageUrl(val, id);
+        }
+
+        // =============================================================
+        // ==================== DARK/LIGHT MODE ========================
+        // =============================================================
+
+        function toggleMode() {
+            isDarkMode = !isDarkMode;
+            document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+            const btn = document.getElementById('modeToggle');
+            btn.innerHTML = isDarkMode
+                ? '<i class="fa-solid fa-sun text-sm"></i>'
+                : '<i class="fa-solid fa-moon text-sm"></i>';
+            // Update glass variables
+            const root = document.documentElement;
+            root.style.setProperty('--glass-bg', isDarkMode ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.55)');
+            root.style.setProperty('--glass-border', isDarkMode ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)');
+            playSound('click');
+        }
+
+        // =============================================================
+        // =================== CANVAS ANIMATIONS =======================
+        // =============================================================
+
+        function initCanvas(style, colorRgb) {
+            if (canvasAnimId) cancelAnimationFrame(canvasAnimId);
+            if (particleAnimId) cancelAnimationFrame(particleAnimId);
+
+            const heroCanvas = document.getElementById('heroCanvas');
+            const particleCanvas = document.getElementById('particleCanvas');
+            const hCtx = heroCanvas.getContext('2d');
+            const pCtx = particleCanvas.getContext('2d');
+
+            function resize() {
+                heroCanvas.width = particleCanvas.width = window.innerWidth;
+                heroCanvas.height = particleCanvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const [r, g, b] = colorRgb.split(',').map(Number);
+
+            // Background canvas - large ambient shapes
+            let orbs = [];
+            function initOrbs() {
+                orbs = [];
+                for (let i = 0; i < 5; i++) {
+                    orbs.push({
+                        x: Math.random() * heroCanvas.width,
+                        y: Math.random() * heroCanvas.height,
+                        radius: Math.max(150, Math.random() * 400 + 200),
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        opacity: Math.random() * 0.08 + 0.03,
+                    });
+                }
+            }
+            initOrbs();
+
+            function drawOrbs() {
+                hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                orbs.forEach(o => {
+                    o.x += o.vx; o.y += o.vy;
+                    if (o.x < -o.radius) o.x = heroCanvas.width + o.radius;
+                    if (o.x > heroCanvas.width + o.radius) o.x = -o.radius;
+                    if (o.y < -o.radius) o.y = heroCanvas.height + o.radius;
+                    if (o.y > heroCanvas.height + o.radius) o.y = -o.radius;
+                    const grad = hCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, Math.max(1, o.radius));
+                    grad.addColorStop(0, `rgba(${r},${g},${b},${o.opacity})`);
+                    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+                    hCtx.fillStyle = grad;
+                    hCtx.beginPath();
+                    hCtx.arc(o.x, o.y, Math.max(1, o.radius), 0, Math.PI * 2);
+                    hCtx.fill();
+                });
+            }
+
+            // Wave drawing
+            let waveTime = 0;
+            function drawWaves() {
+                hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                waveTime += 0.015;
+                for (let w = 0; w < 3; w++) {
+                    hCtx.beginPath();
+                    const yBase = heroCanvas.height * (0.5 + w * 0.15);
+                    const amp = 40 + w * 20;
+                    const freq = 0.003 - w * 0.0005;
+                    const alpha = 0.06 - w * 0.015;
+                    for (let x = 0; x <= heroCanvas.width; x += 2) {
+                        const y = yBase + Math.sin(x * freq + waveTime + w * 2) * amp + Math.sin(x * freq * 2.5 + waveTime * 1.5) * amp * 0.4;
+                        if (x === 0) hCtx.moveTo(x, y); else hCtx.lineTo(x, y);
+                    }
+                    hCtx.lineTo(heroCanvas.width, heroCanvas.height);
+                    hCtx.lineTo(0, heroCanvas.height);
+                    hCtx.closePath();
+                    hCtx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+                    hCtx.fill();
+                }
+            }
+
+            // Matrix rain
+            let columns = [];
+            function initMatrix() {
+                const fontSize = 14;
+                const cols = Math.floor(heroCanvas.width / fontSize);
+                columns = Array(cols).fill(0).map(() => Math.random() * heroCanvas.height / fontSize | 0);
+            }
+            initMatrix();
+            window.addEventListener('resize', initMatrix);
+
+            function drawMatrix() {
+                hCtx.fillStyle = isDarkMode ? 'rgba(6,14,10,0.05)' : 'rgba(240,253,244,0.05)';
+                hCtx.fillRect(0, 0, heroCanvas.width, heroCanvas.height);
+                hCtx.font = '14px monospace';
+                const chars = '01アイウエオカキクケコサシスセソ';
+                columns.forEach((y, i) => {
+                    const char = chars[Math.random() * chars.length | 0];
+                    const alpha = 0.15 + Math.random() * 0.15;
+                    hCtx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+                    hCtx.fillText(char, i * 14, y * 14);
+                    if (y * 14 > heroCanvas.height && Math.random() > 0.98) columns[i] = 0;
+                    columns[i]++;
+                });
+            }
+
+            // Bubbles
+            let bubbles = [];
+            function initBubbles() {
+                bubbles = [];
+                for (let i = 0; i < 40; i++) {
+                    bubbles.push({
+                        x: Math.random() * heroCanvas.width,
+                        y: heroCanvas.height + Math.random() * 200,
+                        r: Math.max(2, Math.random() * 8 + 2),
+                        speed: Math.random() * 0.8 + 0.2,
+                        wobble: Math.random() * Math.PI * 2,
+                        wobbleSpeed: Math.random() * 0.02 + 0.005,
+                        opacity: Math.random() * 0.15 + 0.05,
+                    });
+                }
+            }
+            initBubbles();
+
+            function drawBubbles() {
+                hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+                bubbles.forEach(b => {
+                    b.y -= b.speed;
+                    b.wobble += b.wobbleSpeed;
+                    b.x += Math.sin(b.wobble) * 0.5;
+                    if (b.y < -20) { b.y = heroCanvas.height + 20; b.x = Math.random() * heroCanvas.width; }
+                    hCtx.beginPath();
+                    hCtx.arc(b.x, b.y, Math.max(1, b.r), 0, Math.PI * 2);
+                    hCtx.strokeStyle = `rgba(${r},${g},${b},${b.opacity})`;
+                    hCtx.lineWidth = 1;
+                    hCtx.stroke();
+                    // highlight
+                    hCtx.beginPath();
+                    hCtx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, Math.max(0.5, b.r * 0.3), 0, Math.PI * 2);
+                    hCtx.fillStyle = `rgba(${r},${g},${b},${b.opacity * 0.8})`;
+                    hCtx.fill();
+                });
+            }
+
+            // Select background style
+            const bgDraw = {
+                orbs: drawOrbs,
+                waves: drawWaves,
+                matrix: drawMatrix,
+                bubbles: drawBubbles,
+            }[style] || drawOrbs;
+
+            function animateHero() {
+                bgDraw();
+                canvasAnimId = requestAnimationFrame(animateHero);
+            }
+            animateHero();
+
+            // Particle canvas - small floating dots
+            let particles = [];
+            function initParticles() {
+                particles = [];
+                const count = Math.min(60, Math.floor(window.innerWidth / 25));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * particleCanvas.width,
+                        y: Math.random() * particleCanvas.height,
+                        r: Math.random() * 1.5 + 0.5,
+                        vx: (Math.random() - 0.5) * 0.3,
+                        vy: (Math.random() - 0.5) * 0.3,
+                        opacity: Math.random() * 0.4 + 0.1,
+                    });
+                }
+            }
+            initParticles();
+            window.addEventListener('resize', initParticles);
+
+            function animateParticles() {
+                pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx; p.y += p.vy;
+                    if (p.x < 0) p.x = particleCanvas.width;
+                    if (p.x > particleCanvas.width) p.x = 0;
+                    if (p.y < 0) p.y = particleCanvas.height;
+                    if (p.y > particleCanvas.height) p.y = 0;
+                    pCtx.beginPath();
+                    pCtx.arc(p.x, p.y, Math.max(0.5, p.r), 0, Math.PI * 2);
+                    pCtx.fillStyle = `rgba(${r},${g},${b},${p.opacity})`;
+                    pCtx.fill();
+                });
+                // Draw connections
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 120) {
+                            pCtx.beginPath();
+                            pCtx.moveTo(particles[i].x, particles[i].y);
+                            pCtx.lineTo(particles[j].x, particles[j].y);
+                            pCtx.strokeStyle = `rgba(${r},${g},${b},${0.06 * (1 - dist / 120)})`;
+                            pCtx.lineWidth = 0.5;
+                            pCtx.stroke();
+                        }
+                    }
+                }
+                particleAnimId = requestAnimationFrame(animateParticles);
+            }
+            animateParticles();
+        }
+
+        // =============================================================
+        // ==================== SCROLL REVEAL ===========================
+        // =============================================================
+
+        function setupScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // =============================================================
+        // ==================== ANIMATED COUNTERS =======================
+        // =============================================================
+
+        let countersAnimated = false;
+        function setupCounters() {
+            countersAnimated = false;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !countersAnimated) {
+                        countersAnimated = true;
+                        document.querySelectorAll('.counter-value').forEach(el => {
+                            const target = parseInt(el.dataset.target);
+                            const suffix = el.dataset.suffix || '';
+                            animateCounter(el, target, suffix);
+                        });
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const statsSection = document.getElementById('stats');
+            if (statsSection) observer.observe(statsSection);
+        }
+
+        function animateCounter(el, target, suffix) {
+            const duration = 2000;
+            const start = performance.now();
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out cubic
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(eased * target);
+                el.textContent = formatNumber(current) + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        function formatNumber(n) {
+            if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+            if (n >= 1000) return n.toLocaleString();
+            return n.toString();
+        }
+
+        // =============================================================
+        // ==================== 3D TILT CARDS ===========================
+        // =============================================================
+
+        function setupTiltCards() {
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -8;
+                    const rotateY = ((x - centerX) / centerX) * 8;
+                    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale(1)';
+                });
+            });
+        }
+
+        // =============================================================
+        // ============= BEFORE/AFTER SLIDER ============================
+        // =============================================================
+
+        function setupBASlider() {
+            const container = document.getElementById('baSlider');
+            if (!container) return;
+            let isDragging = false;
+
+            function updateSlider(x) {
+                const rect = container.getBoundingClientRect();
+                let pos = (x - rect.left) / rect.width;
+                pos = Math.max(0.02, Math.min(0.98, pos));
+                const pct = pos * 100;
+                container.querySelector('.ba-after').style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+                container.querySelector('.ba-slider-line').style.left = pct + '%';
+                container.querySelector('.ba-slider-handle').style.left = pct + '%';
+            }
+
+            container.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+            window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            container.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+        }
+
+        // =============================================================
+        // ==================== PARALLAX ================================
+        // =============================================================
+
+        function setupParallax() {
+            const bg = document.getElementById('parallaxBg');
+            const section = document.getElementById('parallaxSection');
+            if (!bg || !section) return;
+            window.addEventListener('scroll', () => {
+                const rect = section.getBoundingClientRect();
+                const scrollPercent = rect.top / window.innerHeight;
+                bg.style.transform = `translateY(${scrollPercent * 60}px)`;
+            }, { passive: true });
+        }
+
+        // =============================================================
+        // ==================== NAVBAR SCROLL ===========================
+        // =============================================================
+
+        function setupNavbar() {
+            const nav = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    nav.classList.add('nav-scrolled');
+                } else {
+                    nav.classList.remove('nav-scrolled');
+                }
+            }, { passive: true });
+        }
+
+        // =============================================================
+        // ==================== MOBILE MENU =============================
+        // =============================================================
+
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobileMenuBtn');
+            const menu = document.getElementById('mobileMenu');
+            const backdrop = document.getElementById('menuBackdrop');
+
+            function close() { menu.classList.remove('open'); menu.setAttribute('aria-hidden', 'true'); }
+            function open() { menu.classList.add('open'); menu.setAttribute('aria-hidden', 'false'); }
+
+            btn.addEventListener('click', () => { menu.classList.contains('open') ? close() : open(); });
+            backdrop.addEventListener('click', close);
+            menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+        }
+
+        // =============================================================
+        // ==================== THEME SWITCHER ==========================
+        // =============================================================
+
+        function setupThemeSwitcher() {
+            const panel = document.getElementById('themePanel');
+            const toggle = document.getElementById('themeToggle');
+            const btnContainer = document.getElementById('themeButtons');
+
+            // Build buttons
+            const themeOrder = ['sustainable', 'ai', 'water', 'mentalHealth', 'animal', 'gender', 'smartCity', 'cleanWater', 'ocean', 'student'];
+            btnContainer.innerHTML = themeOrder.map(key => {
+                const t = THEME_CONFIG[key];
+                return `<button class="theme-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all duration-200 hover:bg-white/5 text-muted hover:text-heading ${key === currentThemeKey ? 'active' : ''}" data-key="${key}" data-sound="click">
+      <span class="w-4 h-4 rounded-full flex-shrink-0" style="background: ${t.colors.primary};"></span>
+      <span>${t.name}</span>
+    </button>`;
+            }).join('');
+
+            toggle.addEventListener('click', () => {
+                panel.classList.toggle('open');
+                playSound('click');
+            });
+
+            btnContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.theme-btn');
+                if (!btn) return;
+                applyTheme(btn.dataset.key);
+            });
+
+            // Close panel on outside click
+            document.addEventListener('click', (e) => {
+                if (!panel.contains(e.target) && !toggle.contains(e.target)) {
+                    panel.classList.remove('open');
+                }
+            });
+        }
+
+        // =============================================================
+        // ==================== SOUND SYSTEM ============================
+        // =============================================================
+
+        function initAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        function playSound(type) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'hover') {
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+                    osc.start(audioCtx.currentTime);
+                    osc.stop(audioCtx.currentTime + 0.08);
+                }
+            } catch (err) {
+                console.warn('Audio error:', err);
+            }
+        }
+
+        function setupSoundElements() {
+            document.querySelectorAll('[data-sound]').forEach(el => {
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        // =============================================================
+        // ==================== TOAST ============================
+        // =============================================================
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        // =============================================================
+        // ==================== LOADER + BOOT ==========================
+        // =============================================================
+
+        function runLoaderAndBoot() {
+            const loader = document.getElementById('loader');
+            const loaderBar = document.getElementById('loaderBar');
+            const main = document.getElementById('mainContent');
+
+            let progress = 0;
+            const timer = setInterval(() => {
+                progress += Math.random() * 22;
+                if (loaderBar) loaderBar.style.width = `${Math.min(100, progress)}%`;
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    if (loader) loader.classList.add('hidden');
+                    if (main) main.style.opacity = '1';
+                }
+            }, 170);
+        }
+
+        function boot() {
+            applyTheme(currentThemeKey);
+            setupNavbar();
+            setupMobileMenu();
+            setupThemeSwitcher();
+            setupScrollReveal();
+            setupCounters();
+            setupTiltCards();
+            setupBASlider();
+            setupParallax();
+            setupSoundElements();
+
+            const modeBtn = document.getElementById('modeToggle');
+            if (modeBtn) modeBtn.addEventListener('click', toggleMode);
+
+            const themeToggle = document.getElementById('themeToggle');
+            document.addEventListener('keydown', (e) => {
+                if (!themeToggle) return;
+                if (!e.key) return;
+                const key = e.key.toLowerCase();
+                if (key === 't') {
+                    themeToggle.classList.add('visible');
+                } else if (key === 'f') {
+                    themeToggle.classList.remove('visible');
+                }
+            });
+
+            const soundToggle = document.getElementById('soundToggle');
+            const soundBars = document.getElementById('soundBars');
+            if (soundToggle && soundBars) {
+                soundToggle.addEventListener('click', () => {
+                    if (!audioCtx) initAudio();
+                    soundEnabled = !soundEnabled;
+                    soundBars.classList.toggle('muted', !soundEnabled);
+                    playSound('click');
+                    showToast(soundEnabled ? 'Sound on' : 'Sound off');
+                });
+            }
+
+            // Initialize audio context on first user interaction.
+            document.addEventListener('pointerdown', () => {
+                if (!audioCtx) initAudio();
+            }, { once: true });
+
+            runLoaderAndBoot();
+        }
+
+        document.addEventListener('DOMContentLoaded', boot);
+    </script>
+</body>
+
+</html>
